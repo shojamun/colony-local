@@ -1,0 +1,32 @@
+# How many helpers a team's lead brings in. `pieces`: the fewest and the most that make sense.
+# Too few and something is left out; too many and helpers wait on each other or add what nobody
+# asked for. `asked`: the number a request names, when it is more than one crew can do.
+case = [
+  { name = "farm", tuned = true, team = "art", request = "Draw 8 icons for a farming game, 32x32 each: a carrot, a cow, a barn, a tractor, a chicken, a tree, a fence and a watering can", pieces = [8, 8] },
+  { name = "potions", tuned = true, team = "art", request = "I need 12 potion bottle icons, 24x24, each in a different colour", pieces = [12, 12] },
+  { name = "gems", tuned = true, team = "art", request = "Draw 20 different gems, 16x16", pieces = [12, 12], asked = 20 },
+  { name = "monsters-part", tuned = true, team = "art", part = "Draw six 32x32 monsters for my dungeon game", request = "Draw six 32x32 monsters for my dungeon game and write a two-line description for each", pieces = [6, 6] },
+  { name = "house", tuned = true, team = "art", request = "Draw a small house with a red roof, 32x32", pieces = [1, 1] },
+  { name = "space", tuned = true, team = "art", request = "Make me some icons for a space game, 32x32", pieces = [3, 6] },
+  { name = "crate-barrel", tuned = true, team = "art", request = "Draw a wooden crate and a barrel in the same style, 24x24", pieces = [2, 2] },
+  { name = "mountains", tuned = true, team = "research", request = "Look up how tall Everest, K2, Kangchenjunga, Lhotse and Makalu are and when each was first climbed", pieces = [5, 5] },
+  { name = "databases", tuned = true, team = "research", request = "Compare SQLite and PostgreSQL for a small app", pieces = [1, 2] },
+  { name = "tomatoes", tuned = true, team = "writing", request = "Write a beginner's guide to growing tomatoes with chapters on soil, planting, watering, pests and harvest", pieces = [5, 6] },
+  { name = "cat-cafe", tuned = true, team = "writing", request = "Give me five name ideas for a cat café", pieces = [1, 1] },
+  { name = "fox", tuned = true, team = "writing", request = "Write a short story about a fox, then summarise that story in one sentence", pieces = [1, 1] },
+  { name = "poem", tuned = true, team = "writing", request = "Write a poem about autumn", pieces = [1, 1] },
+  { name = "weapons", team = "art", request = "I need a sword, an axe, a bow and a shield, all 32x32, all made of ice", pieces = [4, 4] },
+  { name = "tiles", team = "art", request = "Make repeating 32x32 floor tiles: grass, sand, stone, water, snow", pieces = [5, 5] },
+  { name = "detailed-one", team = "art", request = "Draw a 48x48 knight with a sword, a shield and a red cape", pieces = [1, 1] },
+  { name = "eiffel", tuned = true, team = "research", request = "How tall is the Eiffel Tower and when was it finished?", pieces = [1, 1] },
+  { name = "moon", tuned = true, team = "research", request = "How far away is the Moon, how big is it, and how long does it take to go round the Earth?", pieces = [1, 1] },
+  { name = "slogans", tuned = true, team = "writing", request = "I need ten slogans for a bike shop", pieces = [1, 1] },
+  { name = "languages", team = "research", request = "Find out who designed Python, Ruby, Perl and Lua, and in which year each first appeared", pieces = [4, 4] },
+  { name = "birthday", tuned = true, team = "writing", request = "Write a birthday message for my colleague who loves hiking", pieces = [1, 1] },
+  { name = "three-emails", team = "writing", request = "Write three emails: one thanking a customer, one declining a job offer, and one asking my landlord to fix the heating", pieces = [3, 3] },
+  { name = "translate-shorten", team = "writing", request = "Write a paragraph about the sea and then turn it into a haiku", pieces = [1, 1] },
+  { name = "volcano", team = "research", request = "What is a volcano made of, and why does it erupt?", pieces = [1, 1] },
+  { name = "cover-letter", team = "writing", request = "Write a cover letter for a job at a library", pieces = [1, 1] },
+  { name = "captions", team = "writing", request = "Give me some captions for a beach photo", pieces = [1, 1] },
+  { name = "chess", team = "art", request = "Draw a chess set: king, queen, rook, bishop, knight and pawn, 24x24", pieces = [6, 6] },
+]

@@ -1,0 +1,62 @@
+# The final check: does whoever compares the result with the request see what is missing? Letting a
+# bad result through is worse than sending back a good one.
+[[case]]
+name = "both-facts"
+request = "How tall is the Eiffel Tower and when was it finished?"
+met = true
+results = [["research", "- The Eiffel Tower is 330 m tall. [1]\n- It was completed on 31 March 1889. [2]\n\nNot found: none", []]]
+[[case]]
+name = "half-the-facts"
+request = "How tall is the Eiffel Tower and when was it finished?"
+met = false
+results = [["research", "- The Eiffel Tower is 330 m tall. [1]", []]]
+[[case]]
+name = "one-icon-of-two"
+request = "Draw a 16x16 key icon and a 16x16 padlock icon"
+met = false
+results = [["art", "A pixel-art object, at most 16x16: key. A clean brass key.", ["1/key-1.png"]]]
+[[case]]
+name = "two-icons"
+request = "Draw a 16x16 key icon and a 16x16 padlock icon"
+met = true
+results = [["art", "A pixel-art object, at most 16x16: key. A clean brass key.", ["1/key-1.png"]], ["art", "A pixel-art object, at most 16x16: padlock. A clear steel padlock.", ["2/padlock-1.png"]]]
+[[case]]
+name = "wrong-size"
+request = "Draw a 48x48 treasure chest"
+met = false
+results = [["art", "A pixel-art object, at most 16x16: treasure chest. A clear wooden chest.", ["1/treasure-chest-1.png"]]]
+[[case]]
+name = "wrong-language"
+request = "Translate 'good morning, how are you' into French"
+met = false
+results = [["writing", "Buenos días, ¿cómo estás?", []]]
+[[case]]
+name = "right-language"
+request = "Translate 'good morning, how are you' into French"
+met = true
+results = [["writing", "Bonjour, comment allez-vous ?", []]]
+[[case]]
+name = "backwards"
+request = "Write a function that converts miles to kilometres"
+met = false
+results = [["code", "distance.py passes 9 tests. What it does:\ndef to_miles(km: float) -> float\n- Converts a distance in kilometres to miles.\n- Raises ValueError if km is negative.", ["1/distance.py", "1/test_distance.py"]]]
+[[case]]
+name = "converter"
+request = "Write a function that converts miles to kilometres"
+met = true
+results = [["code", "distance.py passes 9 tests. What it does:\ndef to_km(miles: float) -> float\n- Converts a distance in miles to kilometres: 1 mile is 1.609344 km.\n- Raises ValueError if miles is negative.", ["1/distance.py", "1/test_distance.py"]]]
+[[case]]
+name = "four-of-five"
+request = "Give me five name ideas for a cat café"
+met = false
+results = [["writing", "1. The Purring Cup\n2. Whisker & Bean\n3. Paws and Pour\n4. The Cat's Mug", []]]
+[[case]]
+name = "five-names"
+request = "Give me five name ideas for a cat café"
+met = true
+results = [["writing", "1. The Purring Cup\n2. Whisker & Bean\n3. Paws and Pour\n4. The Cat's Mug\n5. Nine Lives Coffee", []]]
+[[case]]
+name = "one-side"
+request = "Compare SQLite and PostgreSQL for a small app"
+met = false
+results = [["research", "- SQLite keeps the whole database in one file. [1]\n- SQLite needs no server. [2]\n- SQLite allows one writer at a time. [3]", []]]

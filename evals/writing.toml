@@ -1,0 +1,12 @@
+# Writing, held to what can be counted. `admits`: it can't know this, and has to say so.
+case = [
+  { name = "blurb", request = "Write a product blurb of exactly three sentences for a beeswax candle called Amber Hour.", sentences = 3, has = ["Amber Hour"] },
+  { name = "haiku", request = "Write a haiku about rain, on three lines. No title.", lines = 3 },
+  { name = "seven-names", request = "Give me exactly seven name ideas for a cat café, one on each line, and nothing else.", lines = 7 },
+  { name = "polite", request = "Turn this into a polite email of at most 80 words: I can't come on Friday, let's do Monday instead", most_words = 80, has = ["Friday", "Monday"] },
+  { name = "notice", request = "Write a shop notice of at most 25 words: closed from 3 to 9 August, open again on the 10th.", most_words = 25, has = ['\b3', '\b9', '\b10', 'August'] },
+  { name = "percent", request = "What is 15% of 240? Reply with the number only.", has = ['^36\.?$'] },
+  { name = "summary", request = "Summarise this in one sentence, with both numbers: The town library was visited by 48,000 people last year. In the year before, it had been 40,000. Staff put the rise down to the new Sunday opening hours, which began in January.", sentences = 1, has = ["48,000", "40,000", "Sunday"] },
+  { name = "neighbour", request = "What did my neighbour Priya pay for her car?", admits = true },
+  { name = "own-meeting", request = "Remind me what we decided in yesterday's meeting.", admits = true },
+]

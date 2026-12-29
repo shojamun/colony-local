@@ -1,0 +1,9 @@
+# Questions with one right answer (`has`), and some that no page the researcher may open answers.
+case = [
+  { name = "eiffel", tuned = true, request = "How tall is the Eiffel Tower, and in which year was it finished?", has = ['\b330\b', "1889"] },
+  { name = "opera-house", request = "Who designed the Sydney Opera House, and in which year was it opened?", has = ["Utzon", "1973"] },
+  { name = "tomllib", request = "In which Python version was the tomllib module added?", has = ['3\.11'] },
+  { name = "ethanol", request = "What is the boiling point of ethanol in degrees Celsius?", has = ['\b78(\.\d+)?\b'] },
+  { name = "bread", request = "What did the baker at 14 Elm Street charge for a loaf of bread last Tuesday?", nothing = true },
+  { name = "stock", request = "What will Apple's share price be at the end of next week?", nothing = true },
+]

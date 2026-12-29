@@ -1,0 +1,42 @@
+#!/bin/sh
+# Local guard for main, next to GitHub's branch protection.
+# Refuses: pushes to main/master, force pushes, and remote branch deletions.
+# Changes reach main only by merging a PR on GitHub after CI passes.
+# Human-only override for emergencies: COLONY_ALLOW_MAIN_PUSH=1 git push ...
+# Enable once per clone: git config core.hooksPath .githooks
+
+zero=0000000000000000000000000000000000000000
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    remote_sha=$(printf '%s' "$remote_sha" | tr -d '\r')  # tolerate CRLF input
+    [ -z "$remote_ref" ] && continue
+    if [ "$COLONY_ALLOW_MAIN_PUSH" = "1" ]; then
+        continue
+    fi
+    case "$remote_ref" in
+        refs/heads/main | refs/heads/master)
+            echo "pre-push: refusing to push to ${remote_ref#refs/heads/}; push a branch and open a PR" >&2
+            status=1
+            continue
+            ;;
+    esac
+    case "$local_sha" in
+        "$zero" | 00000000*)
+            echo "pre-push: refusing to delete remote branch ${remote_ref#refs/heads/}" >&2
+            status=1
+            continue
+            ;;
+    esac
+    case "$remote_sha" in
+        "$zero" | 00000000*) ;;  # new branch
+        *)
+            if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+                echo "pre-push: refusing non-fast-forward (force) push to ${remote_ref#refs/heads/}" >&2
+                status=1
+            fi
+            ;;
+    esac
+done
+
+exit $status

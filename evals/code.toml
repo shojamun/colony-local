@@ -1,0 +1,568 @@
+# The code team, from request to finished module, held to calls it never sees. `gives` is the
+# right result, or !Error. The reference shows that the case can be solved; a test checks both.
+# Nothing here is in reach of the agents. Don't fix a prompt for a case without marking it `tuned`.
+
+[[case]]
+name = "roman"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def to_roman(n: int) -> str
+Convert 1 <= n <= 3999 to a Roman numeral using subtractive notation (IV, IX, XL,
+XC, CD, CM). Raise ValueError for n outside that range.'''
+reference = '''
+def to_roman(n):
+    if n < 1 or n > 3999: raise ValueError(n)
+    out = ""
+    for v, s in [(1000,"M"),(900,"CM"),(500,"D"),(400,"CD"),(100,"C"),(90,"XC"),(50,"L"),(40,"XL"),(10,"X"),(9,"IX"),(5,"V"),(4,"IV"),(1,"I")]:
+        while n >= v:
+            out += s; n -= v
+    return out'''
+calls = [
+  ["to_roman(1)", "'I'"],
+  ["to_roman(4)", "'IV'"],
+  ["to_roman(9)", "'IX'"],
+  ["to_roman(49)", "'XLIX'"],
+  ["to_roman(1994)", "'MCMXCIV'"],
+  ["to_roman(3888)", "'MMMDCCCLXXXVIII'"],
+  ["to_roman(3999)", "'MMMCMXCIX'"],
+  ["to_roman(0)", "!ValueError"],
+  ["to_roman(4000)", "!ValueError"],
+]
+
+[[case]]
+name = "intervals"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def merge(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]
+Each interval is (start, end) with start <= end. Merge intervals that overlap or
+touch (end == next start) and return them sorted by start. Input order is arbitrary;
+don't modify the input list.'''
+reference = '''
+def merge(intervals):
+    out = []
+    for s, e in sorted(intervals):
+        if out and s <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], e))
+        else:
+            out.append((s, e))
+    return out'''
+calls = [
+  ["merge([])", "[]"],
+  ["merge([(1, 5)])", "[(1, 5)]"],
+  ["merge([(5, 10), (1, 3)])", "[(1, 3), (5, 10)]"],
+  ["merge([(1, 3), (3, 5)])", "[(1, 5)]"],
+  ["merge([(1, 4), (2, 6), (8, 10), (5, 9)])", "[(1, 10)]"],
+  ["merge([(1, 10), (2, 5)])", "[(1, 10)]"],
+  ["merge([(1, 2), (4, 5)])", "[(1, 2), (4, 5)]"],
+  ["merge([(0, 0), (0, 0)])", "[(0, 0)]"],
+  ["merge([(-5, -1), (-2, 3)])", "[(-5, 3)]"],
+]
+
+[[case]]
+name = "rle"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def encode(s: str) -> str
+def decode(s: str) -> str
+encode writes each run of the same character as the character followed by the run
+length, e.g. 'aaabcc' -> 'a3b1c2'. Input to encode never contains digits.
+decode reverses it; counts can have more than one digit ('a12' -> 12 a's).
+Empty string maps to empty string both ways.'''
+reference = '''
+def encode(s):
+    out, i = "", 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] == s[i]: j += 1
+        out += s[i] + str(j - i); i = j
+    return out
+def decode(s):
+    out, i = "", 0
+    while i < len(s):
+        j = i + 1
+        while j < len(s) and s[j].isdigit(): j += 1
+        out += s[i] * int(s[i+1:j]); i = j
+    return out'''
+calls = [
+  ["encode('')", "''"],
+  ["encode('aaab')", "'a3b1'"],
+  ["encode('abc')", "'a1b1c1'"],
+  ["encode('a' * 12)", "'a12'"],
+  ["encode('aabaa')", "'a2b1a2'"],
+  ["encode('  x')", "' 2x1'"],
+  ["decode('')", "''"],
+  ["decode('a3b1')", "'aaab'"],
+  ["decode('a12')", "'aaaaaaaaaaaa'"],
+  ["decode('a1b10c2')", "'abbbbbbbbbbcc'"],
+  ["decode(encode('hello  world'))", "'hello  world'"],
+]
+
+[[case]]
+name = "wordfreq"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def top_words(text: str, k: int) -> list[tuple[str, int]]
+Words are maximal runs of ASCII letters, compared case-insensitively and returned
+lowercase. Return the k most frequent as (word, count), highest count first, ties
+broken alphabetically. k <= 0 gives []. Fewer than k distinct words: return them all.'''
+reference = '''
+import re
+def top_words(text, k):
+    if k <= 0: return []
+    c = {}
+    for w in re.findall("[a-z]+", text.lower()): c[w] = c.get(w, 0) + 1
+    return sorted(c.items(), key=lambda t: (-t[1], t[0]))[:k]'''
+calls = [
+  ["top_words('', 3)", "[]"],
+  ["top_words('a b a', 1)", "[('a', 2)]"],
+  ["top_words('b a', 2)", "[('a', 1), ('b', 1)]"],
+  ["top_words('The the THE cat', 5)", "[('the', 3), ('cat', 1)]"],
+  ["top_words('x y z', 0)", "[]"],
+  ["top_words('x', -1)", "[]"],
+  ["top_words('one, two; one-two!', 2)", "[('one', 2), ('two', 2)]"],
+  ["top_words('b b a a c', 2)", "[('a', 2), ('b', 2)]"],
+]
+
+[[case]]
+name = "shipping"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def cost(weight_kg: float, distance_km: int, express: bool = False) -> int
+The price of a parcel in cents. Up to and including 2 kg the base is 500, up to and including 10 kg 900, up to and including 30 kg 1500.
+Add 100 for each full 50 km of distance. Express adds half of that total, rounded down. The price is never more than 5000.
+Raise ValueError if the weight is 0 or less or more than 30, or if the distance is negative.'''
+reference = '''
+def cost(weight_kg, distance_km, express=False):
+    if weight_kg <= 0 or distance_km < 0: raise ValueError("bad")
+    if weight_kg > 30: raise ValueError("heavy")
+    base = 500 if weight_kg <= 2 else 900 if weight_kg <= 10 else 1500
+    total = base + 100 * (distance_km // 50)
+    if express: total += total // 2
+    return min(total, 5000)'''
+calls = [
+  ["cost(1, 0)", "500"],
+  ["cost(2, 0)", "500"],
+  ["cost(2.1, 49)", "900"],
+  ["cost(10, 50)", "1000"],
+  ["cost(10.5, 99)", "1600"],
+  ["cost(30, 100)", "1700"],
+  ["cost(1, 100, True)", "1050"],
+  ["cost(1, 50, True)", "900"],
+  ["cost(30, 5000)", "5000"],
+  ["cost(30, 1000, True)", "5000"],
+  ["cost(0, 10)", "!ValueError"],
+  ["cost(30.1, 10)", "!ValueError"],
+  ["cost(5, -1)", "!ValueError"],
+]
+
+[[case]]
+name = "duration"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def parse(text: str) -> int
+def show(seconds: int) -> str
+parse reads a duration such as '1h30m', '45s' or '2h5s' and returns seconds. The parts are hours (h), minutes (m) and seconds (s), each optional but in that order, each a whole number followed by its letter. Minutes and seconds may be at most 59; hours have no limit. Raise ValueError for an empty string, spaces, or anything else.
+show is the reverse: it leaves out parts that are zero ('1h5s'), and 0 is '0s'. Raise ValueError for negative seconds.'''
+reference = '''
+import re
+def parse(text):
+    m = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", text)
+    if not text or not m: raise ValueError(text)
+    h, mi, s = (int(x or 0) for x in m.groups())
+    if mi > 59 or s > 59: raise ValueError(text)
+    return h * 3600 + mi * 60 + s
+def show(seconds):
+    if seconds < 0: raise ValueError(seconds)
+    if seconds == 0: return "0s"
+    h, r = divmod(seconds, 3600); m, s = divmod(r, 60)
+    return (f"{h}h" if h else "") + (f"{m}m" if m else "") + (f"{s}s" if s else "")'''
+calls = [
+  ["parse('1h30m')", "5400"],
+  ["parse('45s')", "45"],
+  ["parse('2h5s')", "7205"],
+  ["parse('100h')", "360000"],
+  ["parse('59m59s')", "3599"],
+  ["parse('')", "!ValueError"],
+  ["parse('60m')", "!ValueError"],
+  ["parse('1h 30m')", "!ValueError"],
+  ["parse('30m1h')", "!ValueError"],
+  ["parse('5')", "!ValueError"],
+  ["show(0)", "'0s'"],
+  ["show(3605)", "'1h5s'"],
+  ["show(5400)", "'1h30m'"],
+  ["show(59)", "'59s'"],
+  ["show(360000)", "'100h'"],
+  ["show(-1)", "!ValueError"],
+]
+
+[[case]]
+name = "ranking"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def ranks(scores: dict[str, int]) -> dict[str, int]
+def podium(scores: dict[str, int]) -> list[str]
+ranks gives each player a rank; the highest score is rank 1. Players with equal scores share a rank, and the ranks after them are skipped: scores 9, 9, 7 are ranks 1, 1, 3.
+podium lists every player with rank 3 or better, best first, and players with the same rank alphabetically. No players gives {} and [].'''
+reference = '''
+def ranks(scores):
+    out, last, rank = {}, None, 0
+    for i, (n, s) in enumerate(sorted(scores.items(), key=lambda t: (-t[1], t[0])), 1):
+        if s != last: rank, last = i, s
+        out[n] = rank
+    return out
+def podium(scores):
+    r = ranks(scores)
+    return sorted([n for n in r if r[n] <= 3], key=lambda n: (r[n], n))'''
+calls = [
+  ["ranks({})", "{}"],
+  ["podium({})", "[]"],
+  ["ranks({'a': 9, 'b': 9, 'c': 7})", "{'a': 1, 'b': 1, 'c': 3}"],
+  ["ranks({'a': 1, 'b': 3, 'c': 2})", "{'b': 1, 'c': 2, 'a': 3}"],
+  ["podium({'d': 1, 'c': 2, 'b': 3, 'a': 4})", "['a', 'b', 'c']"],
+  ["podium({'a': 10, 'b': 10, 'c': 9, 'd': 8})", "['a', 'b', 'c']"],
+  ["podium({'z': 5, 'y': 5, 'x': 5, 'w': 5})", "['w', 'x', 'y', 'z']"],
+  ["podium({'b': 9, 'a': 8, 'd': 7, 'c': 7, 'e': 6})", "['b', 'a', 'c', 'd']"],
+]
+
+[[case]]
+name = "wrap"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def wrap(text: str, width: int) -> list[str]
+Split text into lines of at most width characters. Words are separated by whitespace, and joined by one space within a line. Put as many words on each line as fit.
+A word longer than width starts on a new line and is cut into pieces of width characters; the words after it may follow its last piece on the same line. Text without words gives []. Raise ValueError if width is less than 1.'''
+reference = '''
+def wrap(text, width):
+    if width < 1: raise ValueError(width)
+    lines, line = [], ""
+    for w in text.split():
+        while len(w) > width:
+            if line: lines.append(line); line = ""
+            lines.append(w[:width]); w = w[width:]
+        if not w: continue
+        if not line: line = w
+        elif len(line) + 1 + len(w) <= width: line += " " + w
+        else: lines.append(line); line = w
+    if line: lines.append(line)
+    return lines'''
+calls = [
+  ["wrap('', 5)", "[]"],
+  ["wrap('  ', 5)", "[]"],
+  ["wrap('a b c', 3)", "['a b', 'c']"],
+  ["wrap('the quick brown fox', 10)", "['the quick', 'brown fox']"],
+  ["wrap('a   b', 10)", "['a b']"],
+  ["wrap('abcdefgh', 3)", "['abc', 'def', 'gh']"],
+  ["wrap('abcdefgh i', 3)", "['abc', 'def', 'gh', 'i']"],
+  ["wrap('x abcdefg y', 3)", "['x', 'abc', 'def', 'g y']"],
+  ["wrap('hello', 5)", "['hello']"],
+  ["wrap('a', 0)", "!ValueError"],
+]
+
+[[case]]
+name = "schedule"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def free(busy: list[tuple[int, int]], start: int, end: int, least: int) -> list[tuple[int, int]]
+Find the free gaps in a day from start to end, in minutes. busy holds (from, to) pairs in any order; they may overlap, touch, or stick out of the day. Return the gaps that last at least `least` minutes as (from, to), in order. least is 1 or more.'''
+reference = '''
+def free(busy, start, end, least):
+    out, at = [], start
+    for s, e in sorted(busy):
+        s, e = max(s, start), min(e, end)
+        if e <= s: continue
+        if s - at >= least: out.append((at, s))
+        at = max(at, e)
+    if end - at >= least and end > at: out.append((at, end))
+    return out'''
+calls = [
+  ["free([], 0, 60, 30)", "[(0, 60)]"],
+  ["free([(10, 20)], 0, 60, 10)", "[(0, 10), (20, 60)]"],
+  ["free([(10, 20)], 0, 60, 11)", "[(20, 60)]"],
+  ["free([(30, 40), (10, 20)], 0, 50, 5)", "[(0, 10), (20, 30), (40, 50)]"],
+  ["free([(0, 30), (20, 40)], 0, 60, 1)", "[(40, 60)]"],
+  ["free([(-10, 5), (55, 90)], 0, 60, 1)", "[(5, 55)]"],
+  ["free([(0, 60)], 0, 60, 1)", "[]"],
+  ["free([(10, 20), (20, 30)], 0, 30, 5)", "[(0, 10)]"],
+  ["free([(70, 80)], 0, 60, 1)", "[(0, 60)]"],
+]
+
+[[case]]
+name = "calc"
+tuned = true
+request = '''
+Write a Python module with exactly this:
+def evaluate(expr: str) -> int
+Work out an expression of non-negative whole numbers with + - * /. * and / come before + and -, and operators of the same strength go left to right. / rounds down (floor). Spaces are ignored between numbers and operators. No brackets and no signs in front of numbers.
+Raise ZeroDivisionError when dividing by 0, and ValueError for an empty or malformed expression.'''
+reference = '''
+def evaluate(expr):
+    toks, i = [], 0
+    while i < len(expr):
+        c = expr[i]
+        if c == " ": i += 1; continue
+        if c.isdigit():
+            j = i
+            while j < len(expr) and expr[j].isdigit(): j += 1
+            toks.append(int(expr[i:j])); i = j
+        elif c in "+-*/": toks.append(c); i += 1
+        else: raise ValueError(expr)
+    if len(toks) % 2 == 0: raise ValueError(expr)
+    for k, t in enumerate(toks):
+        if (k % 2 == 0) != isinstance(t, int): raise ValueError(expr)
+    total, term, sign = 0, toks[0], 1
+    for op, n in zip(toks[1::2], toks[2::2]):
+        if op == "*": term *= n
+        elif op == "/":
+            if n == 0: raise ZeroDivisionError(expr)
+            term //= n
+        else: total += sign * term; term = n; sign = 1 if op == "+" else -1
+    return total + sign * term'''
+calls = [
+  ["evaluate('5')", "5"],
+  ["evaluate('2+3*4')", "14"],
+  ["evaluate('10-2-3')", "5"],
+  ["evaluate('100/7/2')", "7"],
+  ["evaluate('5+10/3*2')", "11"],
+  ["evaluate(' 8 / 3 ')", "2"],
+  ["evaluate('2*3-10')", "-4"],
+  ["evaluate('1/0')", "!ZeroDivisionError"],
+  ["evaluate('')", "!ValueError"],
+  ["evaluate('1+')", "!ValueError"],
+  ["evaluate('*2')", "!ValueError"],
+  ["evaluate('1 2')", "!ValueError"],
+]
+
+[[case]]
+name = "tax"
+request = '''
+Write a Python module with exactly this:
+def tax(income: int) -> int
+Income tax in whole euros. The first 10000 of income is free, the next 30000 is taxed at 20%, everything above 40000 at 40%. The result is rounded down to whole euros. Raise ValueError for a negative income.'''
+reference = '''
+def tax(income):
+    if income < 0: raise ValueError(income)
+    middle = max(0, min(income, 40000) - 10000)
+    top = max(0, income - 40000)
+    return (middle * 20 + top * 40) // 100'''
+calls = [
+  ["tax(0)", "0"],
+  ["tax(10000)", "0"],
+  ["tax(10001)", "0"],
+  ["tax(10005)", "1"],
+  ["tax(39999)", "5999"],
+  ["tax(40000)", "6000"],
+  ["tax(40001)", "6000"],
+  ["tax(40005)", "6002"],
+  ["tax(100000)", "30000"],
+  ["tax(-1)", "!ValueError"],
+]
+
+[[case]]
+name = "change"
+request = '''
+Write a Python module with exactly this:
+def change(cents: int) -> dict[int, int]
+Pay an amount with as few coins as possible. The coins are 200, 100, 50, 20, 10, 5, 2 and 1 cent. Return how many of each coin, only for coins that are used. 0 cents gives {}. Raise ValueError for a negative amount.'''
+reference = '''
+def change(cents):
+    if cents < 0: raise ValueError(cents)
+    out = {}
+    for coin in (200, 100, 50, 20, 10, 5, 2, 1):
+        n, cents = divmod(cents, coin)
+        if n: out[coin] = n
+    return out'''
+calls = [
+  ["change(0)", "{}"],
+  ["change(1)", "{1: 1}"],
+  ["change(4)", "{2: 2}"],
+  ["change(99)", "{50: 1, 20: 2, 5: 1, 2: 2}"],
+  ["change(388)", "{200: 1, 100: 1, 50: 1, 20: 1, 10: 1, 5: 1, 2: 1, 1: 1}"],
+  ["change(1000)", "{200: 5}"],
+  ["change(-1)", "!ValueError"],
+]
+
+[[case]]
+name = "versions"
+request = '''
+Write a Python module with exactly this:
+def newer(a: str, b: str) -> bool
+Is version a later than version b? A version is one or more whole numbers with dots between them, such as '1.10.2'. The numbers are compared from left to right as numbers, so 1.10 is later than 1.9. Missing numbers at the end count as 0, so 1 and 1.0 are the same version. Raise ValueError if either one is not such a version.'''
+reference = '''
+def newer(a, b):
+    def parts(v):
+        out = v.split('.')
+        if not all(p.isdigit() for p in out): raise ValueError(v)
+        return [int(p) for p in out]
+    x, y = parts(a), parts(b)
+    n = max(len(x), len(y))
+    return x + [0] * (n - len(x)) > y + [0] * (n - len(y))'''
+calls = [
+  ["newer('1.10', '1.9')", "True"],
+  ["newer('1.0', '1')", "False"],
+  ["newer('1', '1.0.1')", "False"],
+  ["newer('2.0.1', '2')", "True"],
+  ["newer('1.2.3', '1.2.3')", "False"],
+  ["newer('10.0', '9.9.9')", "True"],
+  ["newer('1..2', '1')", "!ValueError"],
+  ["newer('v1', '1')", "!ValueError"],
+  ["newer('', '1')", "!ValueError"],
+  ["newer('1', '1.x')", "!ValueError"],
+]
+
+[[case]]
+name = "csvline"
+request = '''
+Write a Python module with exactly this:
+def fields(line: str) -> list[str]
+Split one line of a CSV file into its fields. Fields are separated by commas, and spaces are kept. A field may be wrapped in double quotes: the quotes are not part of it, commas inside are ordinary text, and two double quotes in a row inside it stand for one. An empty line has one empty field: [''].'''
+reference = '''
+def fields(line):
+    out, cur, quoted, i = [], '', False, 0
+    while i < len(line):
+        c = line[i]
+        if quoted:
+            if c == '"' and line[i + 1 : i + 2] == '"': cur += '"'; i += 1
+            elif c == '"': quoted = False
+            else: cur += c
+        elif c == '"': quoted = True
+        elif c == ',': out.append(cur); cur = ''
+        else: cur += c
+        i += 1
+    return [*out, cur]'''
+calls = [
+  ["fields('a,b,c')", "['a', 'b', 'c']"],
+  ["fields('')", "['']"],
+  ["fields('a,,b')", "['a', '', 'b']"],
+  ["fields(',')", "['', '']"],
+  ["fields('\"a,b\",c')", "['a,b', 'c']"],
+  ["fields('\"he said \"\"hi\"\"\",x')", "['he said \"hi\"', 'x']"],
+  ["fields('\"\"')", "['']"],
+  ["fields(' a , b ')", "[' a ', ' b ']"],
+  ["fields('\"\",\"\"')", "['', '']"],
+]
+
+[[case]]
+name = "columns"
+request = '''
+Write a Python module with exactly this:
+def name(n: int) -> str
+def number(name: str) -> int
+Spreadsheet columns are called A to Z, then AA, AB and so on up to AZ, then BA; after ZZ comes AAA. name gives the letters of column n, counting from 1. number is the reverse. name raises ValueError if n is less than 1. number raises ValueError for an empty string or anything but capital letters A to Z.'''
+reference = '''
+def name(n):
+    if n < 1: raise ValueError(n)
+    out = ''
+    while n:
+        n, r = divmod(n - 1, 26)
+        out = chr(65 + r) + out
+    return out
+def number(name):
+    if not name or any(not 'A' <= c <= 'Z' for c in name): raise ValueError(name)
+    n = 0
+    for c in name: n = n * 26 + ord(c) - 64
+    return n'''
+calls = [
+  ["name(1)", "'A'"],
+  ["name(26)", "'Z'"],
+  ["name(27)", "'AA'"],
+  ["name(52)", "'AZ'"],
+  ["name(53)", "'BA'"],
+  ["name(702)", "'ZZ'"],
+  ["name(703)", "'AAA'"],
+  ["name(0)", "!ValueError"],
+  ["number('A')", "1"],
+  ["number('AZ')", "52"],
+  ["number('ZZ')", "702"],
+  ["number('AAA')", "703"],
+  ["number('')", "!ValueError"],
+  ["number('a')", "!ValueError"],
+  ["number('A1')", "!ValueError"],
+]
+
+[[case]]
+name = "workdays"
+request = '''
+Write a Python module with exactly this:
+def workdays(start: str, end: str) -> int
+Count the days from Monday to Friday between two dates, including both the start and the end date. Dates are written like '2026-12-25'. Holidays count as ordinary days. If end is before start the result is 0. Raise ValueError if either one is not a real date.'''
+reference = '''
+from datetime import date, timedelta
+def workdays(start, end):
+    a, b = date.fromisoformat(start), date.fromisoformat(end)
+    return sum((a + timedelta(d)).weekday() < 5 for d in range((b - a).days + 1))'''
+calls = [
+  ["workdays('2026-12-21', '2026-12-25')", "5"],
+  ["workdays('2026-12-26', '2026-12-27')", "0"],
+  ["workdays('2026-12-25', '2026-12-28')", "2"],
+  ["workdays('2026-12-25', '2026-12-25')", "1"],
+  ["workdays('2026-12-25', '2026-12-24')", "0"],
+  ["workdays('2026-01-01', '2026-12-31')", "261"],
+  ["workdays('2024-02-28', '2024-03-01')", "3"],
+  ["workdays('2026-02-30', '2026-03-01')", "!ValueError"],
+  ["workdays('tomorrow', '2026-03-01')", "!ValueError"],
+]
+
+[[case]]
+name = "bowling"
+request = '''
+Write a Python module with exactly this:
+def score(rolls: list[int]) -> int
+The score of a finished game of ten-pin bowling. rolls holds the pins knocked down by each roll, in order. A game has ten frames of up to two rolls. A strike (all 10 pins with the first roll) ends the frame, and scores 10 plus the pins of the next two rolls. A spare (all 10 pins with two rolls) scores 10 plus the pins of the next roll. Other frames score their pins. After a strike in the tenth frame there are two more rolls, after a spare one; they only count towards that frame. The game is always complete and valid.'''
+reference = '''
+def score(rolls):
+    total = i = 0
+    for _ in range(10):
+        if rolls[i] == 10: total += sum(rolls[i : i + 3]); i += 1
+        elif rolls[i] + rolls[i + 1] == 10: total += sum(rolls[i : i + 3]); i += 2
+        else: total += rolls[i] + rolls[i + 1]; i += 2
+    return total'''
+calls = [
+  ["score([0] * 20)", "0"],
+  ["score([1] * 20)", "20"],
+  ["score([10] * 12)", "300"],
+  ["score([5] * 21)", "150"],
+  ["score([9, 0] * 10)", "90"],
+  ["score([10, 3, 4] + [0] * 16)", "24"],
+  ["score([6, 4, 3] + [0] * 17)", "16"],
+  ["score([10, 10, 4, 2] + [0] * 14)", "46"],
+  ["score([0] * 18 + [10, 10, 10])", "30"],
+  ["score([0] * 18 + [7, 3, 5])", "15"],
+  ["score([0, 10] + [3] + [0] * 17)", "16"],
+]
+
+[[case]]
+name = "luhn"
+request = '''
+Write a Python module with exactly this:
+def valid(number: str) -> bool
+Check a card number with the Luhn formula. Spaces are ignored. Going from the right, every second digit is doubled, and 9 is taken off if that gives more than 9. The number is valid if the sum of all digits can be divided by 10. Return False if there are fewer than two digits, or anything besides digits and spaces.'''
+reference = '''
+def valid(number):
+    s = number.replace(' ', '')
+    if len(s) < 2 or any(c not in '0123456789' for c in s): return False
+    total = 0
+    for i, c in enumerate(reversed(s)):
+        d = int(c) * (2 if i % 2 else 1)
+        total += d - 9 if d > 9 else d
+    return total % 10 == 0'''
+calls = [
+  ["valid('4539 3195 0343 6467')", "True"],
+  ["valid('8273 1232 7352 0569')", "False"],
+  ["valid('059')", "True"],
+  ["valid('59')", "True"],
+  ["valid('0')", "False"],
+  ["valid('')", "False"],
+  ["valid('0000 0')", "True"],
+  ["valid('059a')", "False"],
+  ["valid('055 444 285')", "True"],
+  ["valid('055 444 286')", "False"],
+]

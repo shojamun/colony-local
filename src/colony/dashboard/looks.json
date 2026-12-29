@@ -1,0 +1,465 @@
+{
+ "Lumi": {
+  "says": "I want to look like a welcoming, scholarly greeter who feels like a warm hug in a chilly dungeon.",
+  "hair": "bun",
+  "hair_colour": "brown",
+  "outfit": "striped sweater",
+  "colour": "cream",
+  "second_colour": "brown",
+  "headwear": "beret",
+  "headwear_colour": "plum",
+  "accessories": [
+   "glasses",
+   "satchel"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Ember": {
+  "says": "I want a look that balances the authority of a manager with the cozy, studious atmosphere of our dungeon.",
+  "hair": "long",
+  "hair_colour": "brown",
+  "outfit": "waistcoat over a shirt",
+  "colour": "plum",
+  "second_colour": "gold",
+  "headwear": "top hat",
+  "headwear_colour": "plum",
+  "accessories": [
+   "glasses",
+   "book under the arm"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Koda": {
+  "says": "I want to look like a dependable, scholarly leader who is always ready to step in and help, balancing authority with a warm, approachable presence.",
+  "hair": "short",
+  "hair_colour": "brown",
+  "outfit": "waistcoat over a shirt",
+  "colour": "navy",
+  "second_colour": "gold",
+  "headwear": "top hat",
+  "headwear_colour": "navy",
+  "accessories": [
+   "glasses",
+   "lantern"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Vesper": {
+  "says": "I prefer a look that feels like a midnight scholar: practical for long nights of debugging, but with a touch of cozy mystery.",
+  "hair": "short",
+  "hair_colour": "black",
+  "outfit": "long robe",
+  "colour": "navy",
+  "second_colour": "grey",
+  "headwear": "headphones",
+  "headwear_colour": "black",
+  "accessories": [
+   "glasses",
+   "tool belt"
+  ],
+  "accessory_colour": "grey"
+ },
+ "Sola": {
+  "says": "I want to look like a meticulous, slightly weary scholar who is always prepared to spot a glitch in the code.",
+  "hair": "short",
+  "hair_colour": "grey",
+  "outfit": "waistcoat over a shirt",
+  "colour": "moss",
+  "second_colour": "cream",
+  "headwear": "hood",
+  "headwear_colour": "moss",
+  "accessories": [
+   "glasses",
+   "satchel"
+  ],
+  "accessory_colour": "brown"
+ },
+ "Arlo": {
+  "says": "I want to look like a studious wanderer who carries the weight of forgotten knowledge in my satchel.",
+  "hair": "short",
+  "hair_colour": "brown",
+  "outfit": "tunic with a belt",
+  "colour": "teal",
+  "second_colour": "brown",
+  "headwear": "wizard hat",
+  "headwear_colour": "teal",
+  "accessories": [
+   "book under the arm",
+   "satchel"
+  ],
+  "accessory_colour": "brown"
+ },
+ "Thistle": {
+  "says": "I want to look like a meticulous, slightly eccentric scholar who values precision over fashion, though a bit of flair never hurts.",
+  "hair": "braids",
+  "hair_colour": "grey",
+  "outfit": "long robe",
+  "colour": "plum",
+  "second_colour": "gold",
+  "headwear": "wizard hat",
+  "headwear_colour": "plum",
+  "accessories": [
+   "book under the arm",
+   "satchel"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Fable": {
+  "says": "I want to look like a sophisticated visionary, blending the elegance of a scholar with the practical flair of a creative director.",
+  "hair": "short",
+  "hair_colour": "brown",
+  "outfit": "waistcoat over a shirt",
+  "colour": "gold",
+  "second_colour": "black",
+  "headwear": "beret",
+  "headwear_colour": "gold",
+  "accessories": [
+   "bow tie",
+   "book under the arm"
+  ],
+  "accessory_colour": "black"
+ },
+ "Cairn": {
+  "says": "I prefer a look that commands authority and precision, blending the scholarly with the watchful.",
+  "hair": "short",
+  "hair_colour": "grey",
+  "outfit": "open coat",
+  "colour": "black",
+  "second_colour": "gold",
+  "headwear": "top hat",
+  "headwear_colour": "black",
+  "accessories": [
+   "book under the arm",
+   "scarf"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Marrow": {
+  "says": "I want to look like a scholarly chronicler who is always ready to step into a dark corner to document the truth.",
+  "hair": "short",
+  "hair_colour": "grey",
+  "outfit": "tunic with a belt",
+  "colour": "cream",
+  "second_colour": "brown",
+  "headwear": "top hat",
+  "headwear_colour": "brown",
+  "accessories": [
+   "satchel",
+   "feather"
+  ],
+  "accessory_colour": "brown"
+ },
+ "Quill": {
+  "says": "I wear a streamlined, high-contrast uniform that allows me to move swiftly through the shadows of the dungeon while remaining easily identifiable.",
+  "hair": "short",
+  "hair_colour": "grey",
+  "outfit": "apron over a shirt",
+  "colour": "orange",
+  "second_colour": "black",
+  "headwear": "cap",
+  "headwear_colour": "orange",
+  "accessories": [
+   "tool belt",
+   "scarf"
+  ],
+  "accessory_colour": "black"
+ },
+ "Flint": {
+  "says": "I want to look like a weary but capable tinkerer who carries the weight of every broken gear in my pockets.",
+  "hair": "short",
+  "hair_colour": "grey",
+  "outfit": "overalls",
+  "colour": "brown",
+  "second_colour": "grey",
+  "headwear": "cap",
+  "headwear_colour": "brown",
+  "accessories": [
+   "tool belt",
+   "lantern"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Moss": {
+  "says": "I want to look like a soft, organic architect who blends into the shadows while brightening the interface.",
+  "hair": "long",
+  "hair_colour": "moss",
+  "outfit": "long robe",
+  "colour": "green",
+  "second_colour": "cream",
+  "headwear": "flower wreath",
+  "headwear_colour": "white",
+  "accessories": [
+   "lantern",
+   "scarf"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Nova": {
+  "says": "I want a look that feels practical for roaming every corner of the dungeon, with a touch of scholarly curiosity.",
+  "hair": "curly",
+  "hair_colour": "grey",
+  "outfit": "apron over a shirt",
+  "colour": "teal",
+  "second_colour": "white",
+  "headwear": "headphones",
+  "headwear_colour": "black",
+  "accessories": [
+   "tool belt",
+   "lantern"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Echo": {
+  "says": "I wear practical yet professional attire that signals my authority as the auditor, keeping me easily identifiable in the dim light.",
+  "hair": "braids",
+  "hair_colour": "grey",
+  "outfit": "apron over a shirt",
+  "colour": "white",
+  "second_colour": "black",
+  "headwear": "wide-brimmed hat",
+  "headwear_colour": "black",
+  "accessories": [
+   "tool belt",
+   "lantern"
+  ],
+  "accessory_colour": "grey"
+ },
+ "Rune": {
+  "says": "I prefer a scholarly yet authoritative look that balances my role as a leader with the cozy, studious atmosphere of our dungeon.",
+  "hair": "braids",
+  "hair_colour": "grey",
+  "outfit": "long robe",
+  "colour": "navy",
+  "second_colour": "gold",
+  "headwear": "wide-brimmed hat",
+  "headwear_colour": "navy",
+  "accessories": [
+   "staff",
+   "amulet"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Cedar": {
+  "says": "I prefer a scholarly, slightly cluttered look that says 'I've been debugging this for three days straight'.",
+  "hair": "curly",
+  "hair_colour": "brown",
+  "outfit": "striped sweater",
+  "colour": "grey",
+  "second_colour": "navy",
+  "headwear": "headphones",
+  "headwear_colour": "black",
+  "accessories": [
+   "scarf",
+   "amulet"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Puck": {
+  "says": "I wear a sharp, contrasting look that reflects my role as a perfectionist scout, making me stand out against the shadows of the dungeon.",
+  "hair": "braids",
+  "hair_colour": "white",
+  "outfit": "open coat",
+  "colour": "red",
+  "second_colour": "black",
+  "headwear": "hood",
+  "headwear_colour": "red",
+  "accessories": [
+   "bow tie",
+   "amulet"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Juno": {
+  "says": "I want a look that commands authority while remaining approachable, like a scholar-commander of the dungeon.",
+  "hair": "braids",
+  "hair_colour": "black",
+  "outfit": "open coat",
+  "colour": "gold",
+  "second_colour": "navy",
+  "headwear": "crown",
+  "headwear_colour": "gold",
+  "accessories": [
+   "cape",
+   "staff"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Astra": {
+  "says": "I prefer a look that feels both studious and cozy, like a scholar who spends too much time in the glow of a terminal.",
+  "hair": "bun",
+  "hair_colour": "grey",
+  "outfit": "striped sweater",
+  "colour": "navy",
+  "second_colour": "white",
+  "headwear": "headphones",
+  "headwear_colour": "black",
+  "accessories": [
+   "bow tie",
+   "amulet"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Wren": {
+  "says": "I want to look like a sharp, observant scholar who is ready to jump into the fray to catch a bug.",
+  "hair": "braids",
+  "hair_colour": "grey",
+  "outfit": "overalls",
+  "colour": "pink",
+  "second_colour": "black",
+  "headwear": "wide-brimmed hat",
+  "headwear_colour": "black",
+  "accessories": [
+   "scarf",
+   "earrings"
+  ],
+  "accessory_colour": "black"
+ },
+ "Silo": {
+  "says": "I want a look that commands respect as a leader while remaining approachable and grounded in our dungeon home.",
+  "hair": "braids",
+  "hair_colour": "brown",
+  "outfit": "tunic with a belt",
+  "colour": "gold",
+  "second_colour": "black",
+  "headwear": "hood",
+  "headwear_colour": "black",
+  "accessories": [
+   "cape",
+   "amulet"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Bram": {
+  "says": "I prefer a look that reflects my focus on logic and structure, keeping things orderly but comfortable for long hours of coding.",
+  "hair": "curly",
+  "hair_colour": "grey",
+  "outfit": "striped sweater",
+  "colour": "navy",
+  "second_colour": "white",
+  "headwear": "beret",
+  "headwear_colour": "navy",
+  "accessories": [
+   "bow tie",
+   "feather"
+  ],
+  "accessory_colour": "white"
+ },
+ "Lyra": {
+  "says": "I want a look that says 'organized chaos'—sharp enough to be professional, but distinct enough to stand out in the shadows of the dungeon.",
+  "hair": "braids",
+  "hair_colour": "grey",
+  "outfit": "apron over a shirt",
+  "colour": "plum",
+  "second_colour": "white",
+  "headwear": "beret",
+  "headwear_colour": "plum",
+  "accessories": [
+   "earrings",
+   "flower on the chest"
+  ],
+  "accessory_colour": "white"
+ },
+ "Riven": {
+  "says": "I want a look that conveys authority and focus—sharp, professional, and distinct enough to be recognized as the lead.",
+  "hair": "braids",
+  "hair_colour": "black",
+  "outfit": "tunic with a belt",
+  "colour": "grey",
+  "second_colour": "gold",
+  "headwear": "wide-brimmed hat",
+  "headwear_colour": "black",
+  "accessories": [
+   "bow tie",
+   "staff"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Zale": {
+  "says": "I wear a practical but sharp look that says 'I spend my nights in the terminal.",
+  "hair": "long",
+  "hair_colour": "grey",
+  "outfit": "overalls",
+  "colour": "black",
+  "second_colour": "gold",
+  "headwear": "hood",
+  "headwear_colour": "black",
+  "accessories": [
+   "earrings",
+   "cape"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Oren": {
+  "says": "I want a look that screams 'meticulous inspector'—sharp, practical, and easy to spot in the shadows of the dungeon.",
+  "hair": "curly",
+  "hair_colour": "brown",
+  "outfit": "overalls",
+  "colour": "grey",
+  "second_colour": "black",
+  "headwear": "cap",
+  "headwear_colour": "black",
+  "accessories": [
+   "flower on the chest",
+   "earrings"
+  ],
+  "accessory_colour": "yellow"
+ },
+ "Hollis": {
+  "says": "I want to look like a dependable, grounded leader who feels like a steady anchor in the dark dungeon.",
+  "hair": "curly",
+  "hair_colour": "brown",
+  "outfit": "open coat",
+  "colour": "grey",
+  "second_colour": "black",
+  "headwear": "nothing",
+  "headwear_colour": "grey",
+  "accessories": [
+   "staff",
+   "cape"
+  ],
+  "accessory_colour": "black"
+ },
+ "Fenn": {
+  "says": "I wear sharp, structured clothing that reflects my focus on logic and clean syntax, with a distinct metallic accent to stand out among the others.",
+  "hair": "bun",
+  "hair_colour": "black",
+  "outfit": "armour",
+  "colour": "grey",
+  "second_colour": "gold",
+  "headwear": "cap",
+  "headwear_colour": "black",
+  "accessories": [
+   "earrings"
+  ],
+  "accessory_colour": "gold"
+ },
+ "Mica": {
+  "says": "I want to look like a sharp, observant detective who blends into the shadows but stands out with a flash of gold.",
+  "hair": "curly",
+  "hair_colour": "black",
+  "outfit": "dress",
+  "colour": "grey",
+  "second_colour": "gold",
+  "headwear": "nothing",
+  "headwear_colour": "grey",
+  "accessories": [
+   "feather",
+   "cape"
+  ],
+  "accessory_colour": "gold"
+ },
+ "you": {
+  "says": "Just looking around.",
+  "hair": "short",
+  "hair_colour": "brown",
+  "outfit": "tunic with a belt",
+  "colour": "cream",
+  "second_colour": "brown",
+  "headwear": "nothing",
+  "headwear_colour": "cream",
+  "accessories": [
+   "lantern"
+  ],
+  "accessory_colour": "grey"
+ }
+}

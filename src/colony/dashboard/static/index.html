@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colony</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --void:#06060b; --panel:#13111b; --line:#2c2637; --text:#f3ebd9; --dim:#8d8499;
+          --trim:#8a6a3c; --heading:#8a6a3c; --fs:13px; --fs-small:11px; --tap:24px; --gap:10px; --lh:1.45; --warm:#ffb45e; --cool:#5fe0ff; --accent:#b06dff; --good:#7ee0a0; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--text); min-height:100vh;
+         background: radial-gradient(ellipse at 30% 20%, #1a1424 0%, var(--void) 60%) fixed;
+         font:var(--fs)/var(--lh) ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  main { display:flex; gap:16px; padding:16px; flex-wrap:wrap; align-items:flex-start; }
+  .stage { position:relative; flex:3 1 620px; min-width:0; container-type:inline-size; }
+  #floor { image-rendering:pixelated; display:block; width:100%; height:clamp(320px, 56cqw, 82vh); border-radius:4px; touch-action:none;
+           box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--line), 0 0 0 5px #000, 0 18px 60px rgba(0,0,0,.7); }
+  #floor:focus-visible { outline:2px solid var(--warm); outline-offset:6px; }
+  @media (max-width:640px) { #floor { height:56vh; } .tools .hint { flex-basis:100%; } }
+  .tools { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  .hint.touch { display:none; }
+  @media (pointer:coarse) { .hint.touch { display:inline; } .hint.mouse { display:none; } }
+  .tools .hint { color:var(--dim); font-size:var(--fs-small); }
+  .stage:fullscreen { background:var(--void); padding:10px; display:flex; flex-direction:column; }
+  .stage:fullscreen #floor { flex:1; height:auto; min-height:0; }
+  #card { position:absolute; top:12px; left:12px; width:min(340px, calc(100% - 24px)); max-height:min(60vh, 460px); overflow:auto; z-index:2; scrollbar-color:var(--trim) transparent; scrollbar-width:thin; color-scheme:dark;
+          background:var(--panel); border:1px solid var(--trim); box-shadow:0 0 0 1px #000, 0 12px 40px #000; border-radius:3px; padding:var(--gap) calc(var(--gap) + 2px); }
+  #card.right { left:auto; right:12px; }
+  #card[hidden] { display:none; }
+  #card h3 { margin:0; color:var(--warm); font-size:calc(var(--fs) + 1px); letter-spacing:1px; }
+  #card p { margin:6px 0; } #card .row { margin-top:8px; justify-content:flex-start; flex-wrap:wrap; }
+  #card .row.top { margin:0; justify-content:space-between; flex-wrap:nowrap; }
+  #card img { max-width:100%; min-width:160px; image-rendering:pixelated; display:block; margin:8px 0; background:#0006; }
+  #card h4 { margin:10px 0 2px; font-size:var(--fs-small); color:var(--heading); text-transform:uppercase; letter-spacing:2px; }
+  #card .who { display:flex; gap:12px; align-items:center; margin-top:8px; } #card .who > div { min-width:0; overflow-wrap:anywhere; } #card .who p { margin:2px 0; }
+  #card .face { flex:none; image-rendering:pixelated; background:#0006; border:1px solid var(--line); padding:4px; }
+  #card .doing { color:var(--accent); } #card [hidden] { display:none; }
+  #card .screen { margin:10px 0 0; padding:8px; height:96px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:var(--fs-small); background:#000; border:1px solid var(--line); }
+  #card .recent { margin:0; padding-left:18px; font-size:var(--fs-small); overflow-wrap:anywhere; }
+  #card textarea { width:100%; font:inherit; color:inherit; background:#0006; border:1px solid var(--line); padding:6px; }
+  aside { flex:1 1 300px; min-width:290px; display:flex; flex-direction:column; gap:var(--gap); }
+  section { background:linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, white) 0, var(--panel) 40px);
+            border:1px solid #000; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 1px rgba(255,255,255,.04);
+            border-radius:3px; padding:var(--gap) calc(var(--gap) + 2px); }
+  h1 { font-size:18px; margin:0; letter-spacing:4px; color:var(--warm); text-shadow:0 0 12px color-mix(in srgb, var(--warm) 60%, transparent); }
+  h2 { font-size:var(--fs-small); margin:0 0 7px; color:var(--heading); text-transform:uppercase; letter-spacing:2px; }
+  button, select { font:inherit; color:var(--text); background:#000a; border:1px solid var(--trim); border-radius:2px;
+           padding:3px 10px; cursor:pointer; }
+  button, summary { min-height:24px; }
+  button:hover { background:color-mix(in srgb, var(--trim) 30%, black); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .chip { padding:1px 8px; border-radius:2px; background:#0008; border:1px solid var(--line); }
+  .counts { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { padding:2px 0; border-bottom:1px solid #ffffff0a; overflow-wrap:anywhere; }
+  li:last-child { border-bottom:none; }
+  .stage-done { color:var(--good); } .stage-failed { color:var(--bad); }
+  .stage-blocked { color:var(--warm); } .stage-working { color:var(--cool); } .stage-queued { color:var(--dim); }
+  #status { color:var(--dim); font-size:var(--fs-small); }
+  #status.live::before { content:"\25CF  "; color:var(--good); }
+  #status.off { color:var(--bad); }
+  .worker { margin:4px 0 8px; }
+  .bar { height:7px; background:#000; border:1px solid var(--line); overflow:hidden; margin-top:3px; }
+  .bar > div { height:100%; background:linear-gradient(90deg, var(--trim), var(--warm)); transition:width .6s;
+               box-shadow:0 0 8px var(--warm); }
+  .lvl { color:var(--warm); font-weight:bold; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; }
+  .badge { padding:2px 8px; border:1px solid var(--warm); color:var(--warm); background:#0006; }
+  .badge.locked { border-color:var(--line); color:#4a4458; }
+  #spark { font-size:18px; letter-spacing:1px; color:var(--cool); white-space:pre; line-height:1;
+           text-shadow:0 0 8px color-mix(in srgb, var(--cool) 50%, transparent); }
+  table { width:100%; border-collapse:collapse; font-size:calc((var(--fs) + var(--fs-small)) / 2); }
+  th { text-align:left; color:var(--dim); font-weight:normal; }
+  td, th { padding:2px 4px; vertical-align:top; } td.n, th.n { text-align:right; }
+  .src { font-size:var(--fs-small); color:var(--dim); }
+  .src b { color:var(--accent); font-weight:normal; }
+  .team { font-size:var(--fs-small); display:grid; gap:6px; }
+  .team .who { color:var(--accent); }
+  .team .bad { color:#ff8a6b; } .team .ok { color:#8fd694; } .team .warn { color:#f0c674; }
+  .team ul { margin:2px 0 0 14px; padding:0; } .team li { margin:1px 0; }
+  .team .rates { display:flex; flex-wrap:wrap; gap:4px; }
+  /* chat */
+  #askView { display:grid; grid-template-columns:minmax(220px, 290px) minmax(0, 1fr); gap:16px; padding:16px; height:calc(100dvh - 60px); min-height:380px; }
+  #askView section { min-height:0; display:flex; flex-direction:column; gap:8px; }
+  #askView input, #chatText { width:100%; padding:8px; font:inherit; color:inherit; background:#0006; border:1px solid var(--line); border-radius:3px; }
+  #chatRows, #thread { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+  #askView { color-scheme:dark; scrollbar-color:var(--trim) transparent; scrollbar-width:thin; }
+  .chatRow { width:100%; text-align:left; border-color:transparent; background:none; padding:6px 8px; display:block; }
+  .chatRow .name { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chatRow.on { border-color:var(--trim); background:#0008; } .chatRow.on .name { color:var(--warm); }
+  #chatTools { display:flex; gap:6px; flex-wrap:wrap; align-items:center; } #chatTools[hidden] { display:none; }
+  #askView #chatTitle { flex:1 1 180px; width:auto; min-width:0; color:var(--warm); border-color:transparent; background:none; padding:4px; }
+  #askView #chatTitle:hover, #askView #chatTitle:focus { border-color:var(--line); }
+  #chatBack { display:none; }
+  .turn { max-width:86ch; margin:0 auto 20px; overflow-wrap:anywhere; }
+  .mine { width:fit-content; max-width:85%; margin:0 0 10px auto; padding:8px 12px; background:color-mix(in srgb, var(--trim) 28%, black); border-radius:8px 8px 2px 8px; }
+  .theirs p { margin:0 0 8px; } .theirs h4 { margin:12px 0 4px; color:var(--warm); font-size:inherit; } .theirs h4::first-letter { text-transform:uppercase; }
+  .theirs ul, .theirs ol { margin:0 0 8px; padding-left:22px; } .theirs ul { list-style:disc; } .theirs li { border:none; }
+  .theirs pre { background:#000; border:1px solid var(--line); padding:8px; margin:0 0 8px; overflow-x:auto; } .theirs code { color:var(--cool); }
+  .theirs a, #chatTools a { color:var(--cool); }
+  .files a { display:inline-block; margin:0 10px 8px 0; min-height:24px; }
+  .verdict { color:var(--warm); }
+  .steps { color:var(--dim); } .theirs summary { color:var(--dim); cursor:pointer; }
+  .doing, .foot { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px; } .doing { color:var(--cool); }
+  .pulse { display:inline-block; width:8px; height:8px; margin-right:4px; border-radius:50%; background:var(--cool); animation:pulse 1.2s infinite; flex:none; }
+  @keyframes pulse { 50% { opacity:.25; } } @media (prefers-reduced-motion:reduce) { .pulse { animation:none; } }
+  .typing > :last-child::after { content:"\2589"; color:var(--warm); }
+  .small { font-size:var(--fs-small); border-color:var(--line); }
+  .welcome { max-width:60ch; margin:8vh auto 0; display:flex; flex-direction:column; gap:8px; } .welcome button { text-align:left; padding:8px 12px; }
+  #askForm { display:flex; gap:8px; align-items:flex-end; max-width:86ch; width:100%; margin:0 auto; } #chatText { resize:none; }
+  .said { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .handed { max-width:160px; max-height:160px; image-rendering:pixelated; }
+  @media (max-width:760px) { #askView { grid-template-columns:minmax(0, 1fr); padding:10px; height:calc(100dvh - 140px); }
+    #askView:not(.listing) #chatSide, #askView.listing #chatMain { display:none; } #chatBack { display:inline-block; }
+    #askView #chatTitle { flex-basis:100%; } #askView .row { align-items:flex-start; } }
+  /* tabs */
+  #tabs { display:flex; gap:4px; padding:12px 16px 0; align-items:flex-end; flex-wrap:wrap; }
+  #tabs h1 { margin-right:18px; }
+  .tab { background:#0006; border:1px solid var(--line); border-bottom:none; border-radius:3px 3px 0 0;
+         color:var(--dim); padding:5px 16px; letter-spacing:2px; text-transform:uppercase; font-size:var(--fs-small); }
+  .tab.on { color:var(--warm); border-color:var(--trim); background:var(--panel); }
+  #tabs .spacer { flex:1; }
+  #tabs > span:last-child { display:flex; gap:4px; flex-wrap:wrap; align-items:center; }
+  @media (max-width:640px) { #tabs h1, #tabs .spacer { flex-basis:100%; margin:0; }
+    #tabs .tab { padding:5px 9px; letter-spacing:1px; } }
+  .view[hidden], [data-pane][hidden] { display:none !important; }
+  .subtabs { display:flex; gap:4px; }
+  .subtabs button { flex:1; font-size:var(--fs-small); letter-spacing:2px; text-transform:uppercase; color:var(--dim); border-color:var(--line); }
+  .subtabs button.on { color:var(--warm); border-color:var(--trim); }
+  /* history */
+  #historyView, #plansView { padding:16px; display:flex; flex-direction:column; gap:12px; max-width:1300px; }
+  .now { display:flex; gap:10px; flex-wrap:wrap; }
+  .now .chip b { color:var(--warm); font-weight:normal; }
+  .slots { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; }
+  .slot h3 { margin:0; color:var(--warm); font-size:var(--fs); letter-spacing:2px; text-transform:uppercase; }
+  .slot .entry { border-top:1px solid #ffffff0a; padding:4px 0; font-size:var(--fs-small); }
+  .slot .entry .why, .slot .entry .spec { color:var(--dim); }
+  .slot .entry ul { margin:2px 0 0 10px; } .slot .entry li { border:none; padding:0; }
+  .out-adopted { color:var(--good); } .out-kept { color:var(--dim); } .out-nojob { color:var(--bad); }
+  .plans td { white-space:nowrap; } .plans td.cell { font-size:calc((var(--fs) + var(--fs-small)) / 2); }
+  .plans a, .proposal a { color:var(--cool); display:inline-block; padding:4px 0; }
+  /* plans */
+  .proposal { border-top:1px solid var(--line); padding:var(--gap) 0; max-width:90ch; }
+  .proposal:first-child { border-top:none; }
+  .proposal h3 { margin:0; color:var(--warm); font-size:calc(var(--fs) + 2px); }
+  .proposal p { margin:4px 0; } .proposal ul { margin:4px 0 4px 12px; color:var(--dim); }
+  .proposal .choices { display:flex; gap:8px; margin-top:8px; }
+  .proposal.solved h3, .proposal.declined h3 { color:var(--dim); }
+  /* journal */
+  #journal { padding:16px; }
+  .book { max-width:1100px; margin:0 auto; background:var(--panel); border:1px solid #000;
+          box-shadow: inset 0 0 0 1px var(--trim), 0 30px 80px #000; padding:20px 26px; display:flex; gap:22px; }
+  .book nav { flex:0 0 250px; border-right:1px solid var(--line); padding-right:16px; }
+  .book nav li { cursor:pointer; padding:6px 4px; }
+  .book nav li:hover, .book nav li.on { color:var(--warm); }
+  .book nav .meta { color:var(--dim); font-size:var(--fs-small); }
+  .page { flex:1; min-width:0; }
+  .page h3 { margin:18px 0 6px; color:var(--heading); font-size:calc((var(--fs) + var(--fs-small)) / 2); letter-spacing:2px; text-transform:uppercase; }
+  .page h2 { font-size:20px; color:var(--warm); letter-spacing:1px; text-transform:none; margin:0 0 4px; }
+  .page p { margin:6px 0; }
+  .page pre { background:#000; border:1px solid var(--line); padding:8px; white-space:pre-wrap; font-size:var(--fs-small);
+              max-height:240px; overflow:auto; }
+  .page details { border-bottom:1px solid #ffffff0a; padding:3px 0; }
+  .page summary { cursor:pointer; }
+  .heads { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+  .heads .chip b { color:var(--warm); }
+  .note { color:var(--dim); font-style:italic; }
+  /* a finger needs more room than a mouse */
+  @media (max-width:640px), (pointer:coarse) {
+    button, select, summary, .book nav li, .plans a, .proposal a { min-height:var(--tap); min-width:var(--tap); }
+    summary, .book nav li, .plans a, .proposal a { align-content:center; } }
+  @media (max-width:640px) {      /* one column; wide tables scroll inside their own box */
+    .book { flex-direction:column; padding:14px; }
+    .book nav { flex:none; max-height:34vh; overflow-y:auto; border-right:none; border-bottom:1px solid var(--line); padding:0 0 10px; }
+    #historyView table, .page table { display:block; overflow-x:auto; max-width:100%; }
+    #historyView section, .page { min-width:0; max-width:100%; overflow-wrap:anywhere; } }
+</style>
+<link id="theme" rel="stylesheet" href="/dashboard/theme.css">
+</head>
+<body>
+<nav id="tabs"><h1>COLONY</h1>
+  <button class="tab on" data-view="floorView">Floor</button>
+  <button class="tab" data-view="askView" title="Ask for anything: the front desk gives it to the right teams">Chat</button>
+  <button class="tab" data-view="historyView" title="Every plan, and what management remembers about each slot">History</button>
+  <button class="tab" data-view="plansView" title="What Colony plans to improve in itself, and what became of it">Plans</button>
+  <button class="tab" data-view="journal" id="journalTab">Journal</button>
+  <span class="spacer"></span>
+  <span><span id="status">connecting...</span>
+    <select id="pauseFor" title="How long to pause; Colony carries on by itself after">
+      <option value="30">30 min</option><option value="60" selected>1 hour</option>
+      <option value="180">3 hours</option><option value="0">until resumed</option></select>
+    <button id="pauseBtn" title="Agents finish their step, save their progress and wait">Pause</button></span>
+</nav>
+<main id="floorView" class="view">
+  <div class="stage" id="stage"><canvas id="floor" tabindex="0" role="application" aria-label="Colony's world. Click things to use them. Arrow keys walk, E uses what is next to you, plus and minus zoom."></canvas>
+    <div id="card" role="dialog" aria-labelledby="cardTitle" hidden></div>
+    <div class="tools">
+      <select id="goRoom" aria-label="Go to a room"><option value="">Go to...</option><option value="all">Everything</option></select>
+      <button id="zoomOut" aria-label="Zoom out">&minus;</button><button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="bigFloor" title="Fill the whole screen">Full screen</button>
+      <span class="hint mouse">Click an agent to see what they are doing, or anything else to use it. Drag to look around, scroll to zoom, arrow keys to walk, E to use.</span>
+      <span class="hint touch">Tap an agent to see what they are doing, or anything else to use it. Drag to look around, pinch to zoom.</span></div></div>
+  <aside>
+    <div class="subtabs"><button class="on" data-show="now">Now</button><button data-show="stats">Stats</button></div>
+    <section data-pane="now"><h2>Team</h2><div id="team" class="team"></div></section>
+    <section data-pane="now"><h2>Workers</h2><div id="workers"></div></section>
+    <section data-pane="stats" hidden><h2>Achievements</h2><div class="badges" id="badges"></div></section>
+    <section data-pane="stats" hidden><h2>Activity, last 30 min</h2><div id="spark"></div></section>
+    <section data-pane="now"><h2>Jobs</h2><div class="counts" id="counts"></div><ul id="jobs"></ul></section>
+    <section data-pane="stats" hidden><h2>Work</h2><table><thead><tr><th></th><th class="n">calls</th>
+      <th class="n">tokens</th><th class="n">model s</th><th class="n">tests</th><th class="n">done</th>
+      <th class="n">failed</th></tr></thead>
+      <tbody id="stats"></tbody></table></section>
+    <section data-pane="stats" hidden><h2>Art</h2><div class="src" id="artSources"></div></section>
+    <section data-pane="now"><h2>Feed</h2><ul id="feed"></ul></section>
+  </aside>
+</main>
+<div id="askView" class="view" hidden>
+  <section id="chatSide" aria-label="Chats"><button id="chatNew">New chat</button>
+    <input id="chatFind" type="search" placeholder="Search all chats" aria-label="Search all chats">
+    <ul id="chatRows"></ul>
+    <button id="chatOld" class="small" aria-pressed="false">Show archived chats</button></section>
+  <section id="chatMain" aria-label="Conversation">
+    <div class="row"><button id="chatBack">Chats</button><div id="chatTools" hidden style="flex:1"><input id="chatTitle" aria-label="Title of this chat" maxlength="120">
+      <button id="chatPin" class="small">Pin</button><button id="chatArchive" class="small">Archive</button><a id="chatSave" class="src" title="The whole chat as a text file">Download</a></div></div>
+    <div id="thread" tabindex="0" role="log" aria-label="Messages"></div>
+    <div class="src" id="chatNote" role="status"></div>
+    <form id="askForm"><textarea id="chatText" rows="1" maxlength="4000" aria-label="Your message" placeholder="Ask for anything"></textarea><button id="chatSend">Send</button></form></section>
+</div>
+<div id="historyView" class="view" hidden>
+  <section><h2>Now</h2><div class="now" id="histNow"></div></section>
+  <section><h2>What management remembers, per slot</h2><div class="slots" id="histSlots"></div></section>
+  <section><h2>How good the teams are</h2><div id="histCoach"></div></section>
+  <section><h2>Audits</h2><div id="histAudits"></div></section>
+  <section><h2>Optimizations</h2><div id="histOpt"></div></section>
+  <section><h2>Every plan</h2><div id="histPlans"></div></section>
+</div>
+<div id="plansView" class="view" hidden>
+  <section><h2>How easy the dashboard is to use</h2><div id="uiHealth"></div></section>
+  <section><h2>Improvements Colony plans and builds</h2><div class="note">Colony works through these by itself, most important first, and opens a pull request for each. Accept one to have it built next, or decline it to stop it. Changes that only move code are merged by Colony itself; the rest wait for you.</div><div id="updated"></div><div id="proposals"></div></section>
+</div>
+<div id="journal" class="view" hidden><div class="book"><nav><div class="row"><h2 style="margin:0">Journal</h2>
+  <span class="src" id="lastReport"></span></div><ul id="reportList"></ul></nav><div class="page" id="reportPage"></div></div></div>
+<script src="/dashboard/world.js"></script>
+<script src="/dashboard/play.js"></script>
+<script src="/dashboard/chat.js"></script>
+<script>
+"use strict";
+// the UI team's theme; ?ui=candidate shows the one it is trying out
+if (location.search.includes("ui=candidate")) document.getElementById("theme").href += "?ui=candidate";
+// --- reacting to new events: effects, hops, achievements, new art, new reports ---
+function react(fresh) {
+  for (const e of fresh) {
+    if (e.event === "report.written") loadReports();
+    if (/^(squad|efficiency|resolver|quality)\.|^plan\.standup$/.test(e.event)) loadTeam();
+    if (e.event === "colony.paused" || e.event === "colony.resumed") checkPause();
+    if (e.event !== "worker.finished") continue;
+    const team = (scene.workers.find(w => w.worker === e.worker) || {}).team || 1;
+    const w = walkers[`executor-${team}`];
+    if (!w) continue;
+    const [x, y] = pos(w), ok = e.stage === "done";
+    if (ok) w.hop = 0;
+    effects.push({ frames: assets.effects[ok ? "done" : "failed"], t: 0, x: x * T + T / 2, y: y * T + 4,
+      size: ok ? 3 : 6, light: ok ? "light_warm" : "#555566",
+      colors: ok ? [col("light_warm"), col("glow"), col("light_cool"), col("accent")] : ["#6b6b80", "#8a8aa3"] });
+  }
+  const now = scene.achievements;
+  if (seenBadges) now.filter(b => !seenBadges.includes(b)).forEach(name => toasts.push({ name, t: 0 }));
+  seenBadges = now;
+}
+function loadAssets() {
+  return fetch("/dashboard/assets").then(r => r.json()).then(a => {
+    assets = a; art = withWing(a.art, a.world); artVersion = a.art_version;
+    if (scene) buildBackground();
+    document.getElementById("artSources").replaceChildren(...Object.entries(a.art_sources).map(([k, v]) =>
+      el("div", {}, `${k}: `, v === "default" ? "system default" : el("b", { textContent: v }))));
+  });
+}
+
+// --- side panel ---
+function el(tag, props, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }
+function renderPanel() {
+  document.getElementById("workers").replaceChildren(...(scene.workers.length ? scene.workers.map(w =>
+    el("div", { className:"worker" },
+      el("div", { className:"row" }, el("span", {}, `worker ${w.team}`), el("span", { className:"lvl" }, `Lv ${w.level}`)),
+      el("div", { className:"bar", title:`${w.xp} XP` }, el("div", { style:`width:${Math.round(w.progress * 100)}%` }))))
+    : [el("span", { style:"color:var(--dim)" }, "no workers yet")]));
+  document.getElementById("badges").replaceChildren(...Object.entries(BADGES).map(([b, how]) =>
+    el("span", { className:"badge" + (scene.achievements.includes(b) ? "" : " locked"), textContent:b, title:how })));
+  document.getElementById("spark").textContent = scene.timeline.spark;
+  const counts = document.getElementById("counts");
+  counts.replaceChildren(...Object.entries(scene.counts).map(([k, v]) => el("span", { className:"chip stage-" + k, textContent:`${k} ${v}` })));
+  document.getElementById("jobs").replaceChildren(...scene.jobs.slice().reverse().slice(0, 10).map(j =>
+    el("li", { className:"stage-" + j.stage, textContent:`${j.name}: ${j.stage}` })));
+  document.getElementById("stats").replaceChildren(...Object.entries(scene.stats)
+    .map(([name, s]) => el("tr", {}, el("td", { textContent:name }),
+      ...[s.calls, s.tokens, (s.model_ms / 1000).toFixed(0), s.tests, s.done, s.failed]
+        .map(v => el("td", { className:"n", textContent:v })))));
+  document.getElementById("feed").replaceChildren(...scene.feed.map(s => el("li", { textContent:s })));
+}
+
+// --- the team: squad leads, efficiency, the resolver and quality, as they report ---
+let teamTimer = 0;
+function loadTeam() {
+  clearTimeout(teamTimer);
+  teamTimer = setTimeout(() => fetch("/staff").then(r => r.json()).then(renderTeam).catch(() => {}), 300);
+}
+const pct = v => v == null ? "\u2013" : Math.round(v * 100) + "%";
+function renderTeam(s) {
+  const tone = st => st === "on track" ? "ok" : st === "idle" ? "" : st === "struggling" ? "warn" : "bad";
+  const rows = [];
+  rows.push(el("div", {}, el("span", { className:"who", textContent:"Squad leads" }),
+    s.squads.length ? el("ul", {}, ...s.squads.map(q => el("li", {},
+      el("span", { className: tone(q.status), textContent: q.status }), " \u00b7 " + (q.text || "").replace(/^Squad \d+: \S+( on)? ?/, "")))) :
+      el("div", { className:"src", textContent:"no squads working" })));
+  const eff = s.efficiency;
+  if (eff) {
+    const names = { job_failures:"jobs failed", gate_rejections:"gate rejects", cut_off_replies:"cut-off replies", test_failures:"tests failed" };
+    rows.push(el("div", {}, el("span", { className:"who", textContent:`Efficiency \u00b7 last ${eff.window_min} min` }),
+      el("div", { className:"rates" }, ...Object.entries(eff.rates).map(([k, v]) =>
+        el("span", { className:"chip " + (v > 0.5 ? "bad" : v > 0.25 ? "warn" : "ok"), textContent:`${names[k] || k} ${pct(v)}` }))),
+      el("div", { className:"src", textContent:`${eff.jobs.done} done, ${eff.jobs.failed} failed` + (eff.jobs.mean_s ? `, ${eff.jobs.mean_s} s a job` : "") }),
+      ...(eff.alerts || []).map(a => el("div", { className:"bad", textContent:"\u26a0 " + a.text }))));
+  }
+  const lessons = Object.entries(s.lessons).flatMap(([who, ls]) => ls.map(l => [who, l]));
+  rows.push(el("div", {}, el("span", { className:"who", textContent:"Resolver" }),
+    s.resolver.length || lessons.length ? el("ul", {},
+      ...s.resolver.slice(0, 3).map(r => el("li", { className: r.kind === "escalated" ? "bad" : "" ,
+        textContent: r.kind === "escalated" ? `escalated ${r.signature} (${r.seen}x)` : `fixed ${r.signature} (${r.seen}x) for the ${String(r.audience).replace("_", " ")}` })),
+      ...lessons.slice(0, 4).map(([who, l]) => el("li", { className:"src", textContent:`${who.replace("_", " ")}: ${l}` }))) :
+      el("div", { className:"src", textContent:"nothing to fix" })));
+  if (s.quality.length) rows.push(el("div", {}, el("span", { className:"who", textContent:"Quality" }),
+    el("ul", {}, ...s.quality.slice(0, 3).map(q => el("li", {},
+      el("span", { className: q.score >= 8 ? "ok" : q.score >= 5 ? "warn" : "bad", textContent:`${q.score}/10` }),
+      ` ${String(q.job || "").replace(/^job: /, "")}` + (q.issues && q.issues.length ? ` \u00b7 ${q.issues[0]}` : ""))))));
+  if (s.standup.length) rows.push(el("div", {}, el("span", { className:"who", textContent:`Stand-up \u00b7 round ${s.standup[0].round}` }),
+    el("div", { className:"src", textContent: s.standup[0].text || "nothing to report" })));
+  document.getElementById("team").replaceChildren(...rows);
+}
+
+// --- the journal: every report the reporter has written, in full ---
+let reports = [];
+const when = ts => new Date(ts * 1000).toLocaleString();
+function loadReports() {
+  return fetch("/reports").then(r => r.json()).then(list => {
+    reports = list;
+    document.getElementById("lastReport").textContent = list.length ? "" : "no reports yet";
+    document.getElementById("journalTab").title = list.length ? `Latest: ${list[0].title}, ${when(list[0].created)}` : "No reports yet";
+    document.getElementById("reportList").replaceChildren(...list.map(r =>
+      el("li", { tabIndex:0, role:"button", onclick:() => showReport(r.id), onkeydown:e => { if (e.key === "Enter") showReport(r.id); } }, r.title,
+        el("div", { className:"meta", textContent:`${when(r.created)} \u00b7 ${r.headline.done}/${r.headline.jobs} done` }))));
+  });
+}
+function table(head, rows) {
+  return el("table", {}, el("thead", {}, el("tr", {}, ...head.map(h => el("th", { textContent:h })))),
+    el("tbody", {}, ...rows.map(r => el("tr", {}, ...r.map(c => el("td", {}, c))))));
+}
+function showReport(id) {
+  [...document.querySelectorAll("#reportList li")].forEach((li, i) => li.classList.toggle("on", reports[i] && reports[i].id === id));
+  fetch("/reports/" + id).then(r => r.json()).then(r => {
+    const h = r.headline, n = r.narrative, page = document.getElementById("reportPage");
+    const kids = [el("h2", { textContent:r.title }),
+      el("div", { className:"note", textContent:`${when(r.since)} to ${when(r.until)} \u00b7 ${Math.round(h.active_s)} s of activity` }),
+      el("div", { className:"heads" }, ...[["jobs", h.jobs], ["done", h.done], ["failed", h.failed], ["workers", h.workers],
+        ["model calls", h.model_calls], ["tokens", h.tokens], ["Claude calls", h.claude_calls], ["GPU pauses", h.gpu_pauses]]
+        .map(([k, v]) => el("span", { className:"chip" }, `${k} `, el("b", { textContent:v }))))];
+    const ad = r.art_direction;
+    if (ad) {
+      kids.push(el("h3", { textContent:"Art direction" }), el("p", { className:"note", textContent:ad.goal }),
+        table(["slot", "adopted", "reviewer's notes"], Object.keys(ad.adopted).map(s => [s,
+          ad.adopted[s].length ? `round ${ad.adopted[s].join(", ")}` : "no",
+          el("ul", {}, ...(ad.notes[s] || []).map(x => el("li", { textContent:"\u2022 " + x })))])));
+    }
+    if (n) {
+      kids.push(el("h3", { textContent:"Summary" }), el("p", { textContent:n.summary }));
+      for (const [k, t] of [["went_well", "What went well"], ["went_wrong", "What went wrong"], ["next", "What to do next"]])
+        if (n[k] && n[k].length) kids.push(el("h3", { textContent:t }), el("ul", {}, ...n[k].map(x => el("li", { textContent:"\u2022 " + x }))));
+      kids.push(el("p", { className:"note", textContent:`Narrative by ${n.model}, written from the facts below.` }));
+    } else if (r.narrative_error) kids.push(el("p", { className:"note", textContent:"No narrative: " + r.narrative_error }));
+    if (r.plan && r.plan.length) {
+      kids.push(el("h3", { textContent:"Management's plan" }),
+        el("ul", {}, ...r.plan.map(p => el("li", { textContent:`${new Date(p.ts * 1000).toLocaleTimeString()}  ${p.event.replace("plan.", "")}: ` +
+          ["round", "slot", "job", "score", "reason", "summary"].filter(k => p[k] !== undefined && p[k] !== null).map(k => `${k} ${p[k]}`).join(" \u00b7 ") }))));
+    }
+    kids.push(el("h3", { textContent:"Jobs" }), table(["job", "result", "attempts", "models", "rounds", "time"],
+      r.jobs.map(j => [j.name, el("span", { className:"stage-" + j.stage, textContent:j.stage }), String(j.attempts),
+        [...new Set(j.models)].join(", "), j.rounds.map(x => x.tests + (x.lint !== undefined ? `, lint ${x.lint}` : "")).join("; "),
+        j.duration_s !== undefined ? `${j.duration_s} s` : "?"])));
+    const detailed = r.jobs.filter(j => j.triages.length || j.rejections.length || j.questions.length || (j.lint_issues || []).length || j.failure);
+    if (detailed.length) {
+      kids.push(el("h3", { textContent:"Details" }));
+      for (const j of detailed) {
+        const d = el("details", {}, el("summary", { className:"stage-" + j.stage, textContent:`${j.name} (${j.stage}, ${j.attempts} attempts)` }));
+        const items = [...j.triages.map(t => "triage: " + t), ...j.rejections.map(t => "sandbox: " + t),
+          ...j.questions.map(t => "asked: " + t), ...(j.lint_issues || []).map(t => "lint left: " + t)];
+        d.append(el("ul", {}, ...items.map(t => el("li", { textContent:t }))));
+        if (j.failure) d.append(el("pre", { textContent:j.failure }));
+        kids.push(d);
+      }
+    }
+    kids.push(el("h3", { textContent:"Models" }), table(["model", "calls", "tokens out", "seconds"],
+      r.models.map(m => [m.model, String(m.calls), String(m.tokens), String(Math.round(m.seconds))])));
+    if (r.moments.length) kids.push(el("h3", { textContent:"Timeline" }),
+      el("ul", {}, ...r.moments.slice(-80).map(m => el("li", { textContent:`${new Date(m.t * 1000).toLocaleTimeString()}  ${m.text}` }))));
+    page.replaceChildren(...kids);
+  });
+}
+
+// --- tabs ---
+let view = "floorView", historyTimer = null;
+function showView(id, report) {
+  view = id;
+  document.querySelectorAll(".view").forEach(v => { v.hidden = v.id !== id; });
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.view === id));
+  clearInterval(historyTimer);
+  if (id === "floorView") requestAnimationFrame(resize);
+  if (id === "askView") showChats(); else hideChats();
+  if (id === "historyView") { loadHistory(); historyTimer = setInterval(loadHistory, 15000); }
+  if (id === "plansView") { loadPlans(); historyTimer = setInterval(loadPlans, 30000); }
+  if (id === "journal") loadReports().then(() => { const r = report || (reports[0] && reports[0].id); if (r) showReport(r); });
+}
+document.querySelectorAll(".tab").forEach(t => { t.onclick = () => showView(t.dataset.view); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (view === "floorView") closeCard(); else showView("floorView");
+});
+document.querySelectorAll(".subtabs button").forEach(b => { b.onclick = () => {
+  document.querySelectorAll(".subtabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("[data-pane]").forEach(p => { p.hidden = p.dataset.pane !== b.dataset.show; });
+}; });
+
+// --- history: every plan, and what management remembers about each slot ---
+const SLOT_ORDER = ["palette", "tiles", "props", "decor", "idle"];
+function outClass(o) { o = o || ""; return o.startsWith("adopted") ? "out-adopted" : o.startsWith("no job") ? "out-nojob" : "out-kept"; }
+function ago(ts) {
+  const s = Math.max(0, Date.now() / 1000 - ts);
+  return s < 90 ? `${Math.round(s)} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : s < 129600 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} d ago`;
+}
+function chip(k, v, cls) { return el("span", { className:"chip" }, `${k} `, el("b", { textContent:v, className:cls || "" })); }
+function loadHistory() {
+  return fetch("/history").then(r => r.json()).then(renderHistory).catch(() => {});
+}
+function renderHistory(h) {
+  // drawn anew every 15 s: what is open stays open
+  const parts = () => [...document.querySelectorAll("#historyView details")];
+  const open = parts().map(d => d.open);
+  drawHistory(h);
+  parts().forEach((d, i) => { d.open = Boolean(open[i]); });
+}
+function drawHistory(h) {
+  const now = [], loop = h.now.loop, plan = h.now.plan;
+  now.push(loop ? chip("improvement loop", `${loop.state}: ${loop.text} (${ago(loop.ts)})`) : chip("improvement loop", "not started"));
+  if (plan) now.push(chip(h.now.plan_running ? "plan running" : "plan stopped",
+    `${plan.stamp}, round ${Math.min(plan.round, plan.rounds)} of ${plan.rounds}: ${(plan.slots || []).join(", ")}`));
+  document.getElementById("histNow").replaceChildren(...now);
+  document.getElementById("histSlots").replaceChildren(...SLOT_ORDER.filter(s => h.slots[s]).map(s => {
+    const m = h.slots[s], last = m.entries[0];
+    return el("section", { className:"slot" },
+      el("div", { className:"row" }, el("h3", { textContent:s }),
+        el("span", { className:"src", textContent:`${m.adoptions} adopted / ${m.tries} tried` })),
+      last ? el("div", { className:outClass(last.outcome), textContent:`last: ${last.outcome}` })
+           : el("div", { className:"note", textContent:"nothing remembered yet" }),
+      last ? el("details", {}, el("summary", { textContent:"Recent tries" }), ...m.entries.slice(0, 6).map(e => el("div", { className:"entry" },
+        el("div", {}, el("span", { className:outClass(e.outcome), textContent:e.outcome }),
+          ` · r${e.round}${e.score != null ? ` · ${e.score}/10` : ""} · ${ago(e.ts)}`),
+        e.reason ? el("div", { className:"why", textContent:`${e.by}: ${e.reason}` }) : "",
+        e.spec ? el("div", { className:"spec", textContent:`spec: ${e.spec}` }) : "",
+        e.notes && e.notes.length ? el("ul", {}, ...e.notes.map(n => el("li", { textContent:`• ${n}` }))) : ""))) : "");
+  }));
+  const c = h.coach || { units: [], trying: null, done: [] };
+  document.getElementById("histCoach").replaceChildren(
+    el("div", { className:"note", textContent: c.trying
+      ? `Trying an idea for ${c.trying.unit.replace("_", " ")} (${c.trying.left} tests to go): ${c.trying.advice}`
+      : "When idle, Colony tests its teams on fixed requests, works on the weakest, and keeps an instruction only if it scores better." }),
+    c.units.length ? el("table", { className:"plans" },
+      el("thead", {}, el("tr", {}, ...["team", "right", "wrong, not noticed", "tested"].map(t => el("th", { textContent:t })))),
+      el("tbody", {}, ...c.units.map(u => el("tr", {},
+        el("td", { textContent:u.unit.replace("_", " "), title:u.advice }), el("td", { textContent:`${u.passed}/${u.tested}` }),
+        el("td", { textContent:u.misled }), el("td", { textContent:ago(u.ts) })))))
+    : "",
+    ...c.done.slice(0, 5).map(d => el("div", { className: d.adopted ? "out-adopted" : "note",
+      textContent:`${d.adopted ? "✔ adopted" : "✖ dropped"}, ${d.unit.replace("_", " ")}: ${d.advice || "no idea"} (${d.why}, ${ago(d.ts)})` })));
+  const audits = h.audits || [];
+  document.getElementById("histAudits").replaceChildren(
+    el("div", { className:"note", textContent:"Once a day, while idle, five auditors check that Colony itself is sound. What they find is on the Plans tab." }),
+    ...audits.slice(0, 7).map((a, i) => el(i ? "details" : "div", {},
+      el(i ? "summary" : "div", { textContent:`${ago(a.ts)}: ${Object.values(a.checks).reduce((n, c) => n + c.found.length, 0) || "no"} problems` }),
+      ...Object.entries(a.checks).map(([name, c]) => el("div", { className:c.failed || c.found.length ? "out-kept" : "out-adopted",
+        textContent:`${name}: ${c.failed ? "couldn't check: " + c.failed : `${c.found.join("; ") || "all fine"} (${c.looked_at})`}` })))));
+  const o = h.optimize || { findings: [], trials: [], bench: [] };
+  document.getElementById("histOpt").replaceChildren(
+    el("div", { className:"note", textContent: o.bench.length
+      ? `After an hour idle, the efficiency agent rebuilds ${o.bench.length} real jobs (${o.bench.join(", ")}) under one changed setting and compares.`
+      : "After an hour idle, the efficiency agent starts experimenting with settings. Nothing measured yet." }),
+    ...o.findings.map(f => el("div", { className:"out-adopted", textContent:`${f.confirmed ? "✔ confirmed" : "… still checking on more jobs"}: ${f.setting}: ${f.why} (${ago(f.ts)})` })),
+    o.trials.length ? el("table", { className:"plans" },
+      el("thead", {}, el("tr", {}, ...["setting", "passed", "time", "measured"].map(t => el("th", { textContent:t })))),
+      el("tbody", {}, ...o.trials.map(t => el("tr", {},
+        el("td", { textContent:t.label }), el("td", { textContent:`${t.passed}/${t.jobs}` }),
+        el("td", { textContent:`${(t.wall_s / 60).toFixed(1)} min` }), el("td", { textContent:ago(t.ts) })))))
+    : "");
+  const rows = h.plans.map(p => el("tr", {},
+    el("td", { textContent:when(p.start) }),
+    ...SLOT_ORDER.map(s => el("td", { className:"cell" }, ...(p.slots[s] || []).map(r =>
+      el("span", { className:outClass(r.outcome), title:`${r.outcome}${r.reason ? ": " + r.reason : ""}`,
+        textContent:(r.outcome.startsWith("adopted") ? "✔" : r.outcome.startsWith("no job") ? "✖" : "·") + (r.round ? r.round : "") + " " })))),
+    el("td", {}, p.report ? el("a", { textContent:"report", href:"#journal", onclick:() => { showView("journal", p.report); return false; } }) : "")));
+  const table = part => el("table", { className:"plans" },
+    el("thead", {}, el("tr", {}, ...["started", ...SLOT_ORDER, ""].map(t => el("th", { textContent:t })))),
+    el("tbody", {}, ...part));
+  document.getElementById("histPlans").replaceChildren(...(rows.length
+    ? [table(rows.slice(0, 10)), rows.length > 10
+        ? el("details", {}, el("summary", { textContent:`${rows.length - 10} older plans` }), table(rows.slice(10))) : ""]
+    : [el("div", { className:"note", textContent:"no plans yet" })]));
+}
+
+// --- plans: what the reviews suggest, and what the builder made of it ---
+const BUILD_TEXT = { testing:"GitHub is testing it", ready:"built and tested, waiting for you to merge it", merged:"built; closes when new measurements no longer show the problem", closed:"you closed the pull request", gave_up:"couldn't build it" };
+function buildLine(b) {
+  if (!b) return "";
+  const said = b.state === "gave_up" && b.said ? ": " + b.said.slice(0, 200) : "";
+  return el("p", { className:b.state === "gave_up" ? "out-kept" : "out-adopted" }, `${BUILD_TEXT[b.state]}${said} (${ago(b.ts)}) `,
+    b.url && b.url.startsWith("https://github.com/") ? el("a", { href:b.url, target:"_blank", rel:"noopener", textContent:`Pull request ${b.pr}` }) : "");
+}
+const STATUS_TEXT = { open:"in the queue", accepted:"accepted: built next", solved:"solved: no longer measured", declined:"declined" };
+const UI_KINDS = { small_text:"text too small", low_contrast:"hard to read", small_targets:"hard to tap", unlabelled:"no label or keyboard access", overflow:"runs off the side", errors:"script errors", slow:"slow to load" };
+function loadPlans() { return fetch("/proposals").then(r => r.json()).then(renderPlans).catch(() => {}); }
+function decide(key, choice) { fetch(`/proposals/${encodeURIComponent(key)}/${choice}`, { method:"POST" }).then(loadPlans); }
+function renderPlans(d) {
+  const u = d.ui, health = [];
+  if (!u) health.push(el("div", { className:"note", textContent:"The UI team hasn't inspected the dashboard yet." }));
+  else {
+    health.push(table(["", ...Object.keys(u.counts)], Object.entries(UI_KINDS).map(([k, label]) =>
+      [label, ...Object.values(u.counts).map(c => el("span", { className:c[k] ? "out-nojob" : "out-adopted", textContent:c[k] }))])),
+      el("div", { className:"note", textContent:`Problems found in the real page, ${ago(u.ts)}. Fewer is better.` }));
+    for (const c of u.changes) health.push(el("div", { className:c.adopted ? "out-adopted" : "out-kept", textContent:`${c.adopted ? "Theme improved" : "Theme kept"}: ${c.text} (${ago(c.ts)})` }));
+  }
+  document.getElementById("uiHealth").replaceChildren(...health);
+  const n = d.update, UPDATE_TEXT = { taken:"Colony updated itself and is checking the new code", fine:"Colony updated itself", waiting:"Colony can't update itself", undone:"Colony went back to the code before its last update, and builds nothing until this is fixed" };
+  document.getElementById("updated").replaceChildren(n ? el("p", { className:["fine", "taken"].includes(n.state) ? "out-adopted" : "out-kept", textContent:`${UPDATE_TEXT[n.state]}: ${n.text} (${ago(n.ts)})` }) : "");
+  const place = p => ["solved", "declined"].includes(p.status) ? 3 : !p.build ? (p.can_build ? 1 : 1.5) : ["testing", "ready"].includes(p.build.state) ? 0 : 2;
+  d.proposals.sort((a, b) => place(a) - place(b));   // what is moving, the queue, what is done
+  document.getElementById("proposals").replaceChildren(...(d.proposals.length ? d.proposals.map(p =>
+    el("div", { className:"proposal " + p.status }, el("h3", { textContent:p.title }),
+      el("div", { className:"src", textContent:`${({ ui:"UI team", deep:"deep review by Claude", upkeep:"measured in the code", ai:"coach: what the agents are told", audit:"audit team", asked:"you asked for it" })[p.team] || "architecture review"} \u00b7 importance ${p.weight}/10${p.design ? " \u00b7 " + p.design.size + " change" : ""}${p.build && !["solved", "declined"].includes(p.status) ? "" : " \u00b7 " + (p.can_build || p.status === "solved" || p.status === "declined" ? STATUS_TEXT[p.status] : "in a part Colony may not change itself")}` }), buildLine(p.build),
+      ...(p.status === "solved" || p.status === "declined" ? [] : [
+        el("p", { textContent:p.problem }), el("ul", {}, ...p.evidence.map(e => el("li", { textContent:e }))),
+        p.design ? el("details", {}, el("summary", { textContent:p.team === "deep" ? "Suggested design" : "Suggested design (drafted by a local model)" }),
+          el("p", { textContent:p.design.change }), el("p", { className:"src", textContent:"Instead of: " + p.design.alternative }),
+          el("p", { className:"src", textContent:"Risk: " + p.design.risk }),
+          (p.design.sources || []).length ? el("p", { className:"src", textContent:"Looked up on the web: " + p.design.sources.join(", ") }) : "") : "",
+        el("p", { className:"src", textContent:"Fixed when: " + p.measure })]),
+      p.status === "solved" ? "" : el("div", { className:"choices" }, ...(p.status === "open"
+        ? [el("button", { textContent:"Accept", onclick:() => decide(p.key, "accepted") }), el("button", { textContent:"Decline", onclick:() => decide(p.key, "declined") })]
+        : [el("button", { textContent:"Undo", onclick:() => decide(p.key, "open") })]))))
+    : [el("div", { className:"note", textContent:"Nothing suggested yet: the review runs once a day while Colony is idle." })]));
+}
+
+// --- live connection ---
+function connect() {
+  const status = document.getElementById("status"), es = new EventSource("/dashboard/stream");
+  es.onmessage = m => {
+    const msg = JSON.parse(m.data), first = !scene;
+    scene = msg.scene;
+    if (first && art) buildBackground();
+    if (artVersion !== null && scene.art_version !== artVersion) loadAssets();   // management adopted new art
+    if (bg) {
+      scene.agents.forEach(updateWalker);
+      for (const name of Object.keys(walkers)) if (!scene.agents.some(a => a.name === name)) delete walkers[name];
+      if (assets) react(msg.new);
+    }
+    renderPanel(); refreshCard();
+    status.className = "live"; status.textContent = "live " + new Date().toLocaleTimeString();
+  };
+  es.onerror = () => { status.className = "off"; status.textContent = "reconnecting..."; };
+}
+loadAssets().then(() => { if (scene) buildBackground(); });
+const pauseBtn = document.getElementById("pauseBtn");
+const pauseFor = document.getElementById("pauseFor");
+function showPause(p) {
+  const until = p && p.until ? new Date(p.until * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  pauseBtn.textContent = p ? (until ? "Resume (auto " + until + ")" : "Resume") : "Pause";
+  pauseBtn.title = p ? "Agents carry on from where they saved" : "Agents finish their step, save their progress and wait";
+  pauseBtn.dataset.on = p ? "1" : "";
+  pauseFor.hidden = !!p;
+}
+function checkPause() { fetch("/health").then(r => r.json()).then(h => showPause(h.paused)).catch(() => {}); }
+pauseBtn.onclick = () => {
+  pauseBtn.disabled = true;
+  const url = pauseBtn.dataset.on ? "/resume" : "/pause?minutes=" + pauseFor.value;
+  fetch(url, { method: "POST" }).then(r => r.json())
+    .then(s => showPause(s.paused)).finally(() => { pauseBtn.disabled = false; });
+};
+checkPause();
+loadReports(); loadTeam(); setInterval(loadTeam, 30000); connect(); startPlay(); startChat(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

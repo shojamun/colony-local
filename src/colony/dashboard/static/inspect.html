@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Colony UI inspection</title></head>
+<body><p id="state">inspecting...</p>
+<script>
+"use strict";
+// Opens the real dashboard at three sizes, clicks through its tabs, measures what a person
+// would struggle with, and sends the numbers back. Run by the UI team's inspector.
+const query = new URLSearchParams(location.search);
+const SIZES = { phone:[390, 844], tablet:[820, 1100], desktop:[1280, 800] };
+const VIEWS = { floor:'[data-view="floorView"]', chat:'[data-view="askView"]', history:'[data-view="historyView"]', plans:'[data-view="plansView"]', journal:'[data-view="journal"]' };
+const MIN_TEXT = 12, MIN_CONTRAST = 4.5, MIN_TAP = 24, MIN_TAP_PHONE = 44;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const px = document.createElement("canvas").getContext("2d", { willReadFrequently:true });
+
+function rgba(css) {                       // any CSS colour, as the browser itself reads it
+  px.clearRect(0, 0, 1, 1); px.fillStyle = "#000"; px.fillStyle = css; px.fillRect(0, 0, 1, 1);
+  return [...px.getImageData(0, 0, 1, 1).data];
+}
+function luminance(c) {
+  const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+function backdrop(el, win, fallback) {     // first solid colour behind the text
+  for (let n = el; n; n = n.parentElement) {
+    const c = rgba(win.getComputedStyle(n).backgroundColor);
+    if (c[3] > 200) return c;
+  }
+  return fallback;
+}
+function describe(el) {
+  const text = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  return (el.id ? "#" + el.id : el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : el.tagName.toLowerCase()) + (text ? ` "${text}"` : "");
+}
+function measure(doc, win, phone) {
+  const found = { small_text:[], low_contrast:[], small_targets:[], unlabelled:[] };
+  const panel = rgba(win.getComputedStyle(doc.documentElement).getPropertyValue("--panel").trim());
+  const seen = el => el.checkVisibility({ checkVisibilityCSS:true, checkOpacity:true }) && el.getClientRects().length;
+  for (const el of doc.body.querySelectorAll("*")) {
+    if (["SCRIPT", "STYLE", "CANVAS", "OPTION"].includes(el.tagName) || !seen(el)) continue;
+    const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const style = win.getComputedStyle(el);
+    if (own) {
+      if (parseFloat(style.fontSize) < MIN_TEXT) found.small_text.push(describe(el));
+      // a locked badge is meant to look switched off
+      if (!el.closest(".locked, [disabled]") && contrast(rgba(style.color), backdrop(el, win, panel)) < MIN_CONTRAST)
+        found.low_contrast.push(describe(el));
+    }
+    if (el.matches("button, select, input, summary, a[href], [role=button]") || el.onclick) {
+      const r = el.getBoundingClientRect(), need = phone ? MIN_TAP_PHONE : MIN_TAP;
+      if (r.height < need - 0.5 || r.width < 24) found.small_targets.push(`${describe(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+      if (!(el.textContent.trim() || el.getAttribute("aria-label") || el.title)) found.unlabelled.push(describe(el));
+      if (el.onclick && !el.matches("button, select, input, summary, a[href], [tabindex]")) found.unlabelled.push("no keyboard access: " + describe(el));
+    }
+  }
+  return found;
+}
+async function open(size, w, h) {
+  const frame = document.createElement("iframe"), errors = [];
+  frame.width = w; frame.height = h; frame.style.border = "0";
+  const began = performance.now();
+  frame.src = "/dashboard" + (query.get("ui") === "candidate" ? "?ui=candidate" : "");
+  document.body.append(frame);
+  await new Promise(r => { frame.onload = r; });
+  const win = frame.contentWindow, doc = frame.contentDocument;
+  win.addEventListener("error", e => errors.push(String(e.message).slice(0, 200)));
+  let ready = null;
+  while (performance.now() - began < 8000) {
+    if (doc.getElementById("status").className === "live") { ready = Math.round(performance.now() - began); break; }
+    await sleep(50);
+  }
+  if (ready === null) errors.push("the live feed did not connect within 8 s");
+  const views = {};
+  for (const [name, tab] of Object.entries(VIEWS)) {
+    const button = doc.querySelector(tab);
+    if (!button) continue;
+    button.click();
+    await sleep(700);
+    const root = doc.documentElement;
+    views[name] = { ...measure(doc, win, size === "phone"),
+      overflow_px:Math.max(0, root.scrollWidth - w), screens:+(root.scrollHeight / h).toFixed(1) };
+  }
+  frame.remove();
+  return { ready_ms:ready, errors, views };
+}
+(async () => {
+  const names = Object.keys(SIZES), got = await Promise.all(names.map(n => open(n, ...SIZES[n])));
+  const sizes = Object.fromEntries(names.map((n, i) => [n, got[i]]));
+  await fetch("/dashboard/inspection?run=" + encodeURIComponent(query.get("run") || ""),
+    { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ sizes }) });
+  document.getElementById("state").textContent = "done";
+})();
+</script></body></html>

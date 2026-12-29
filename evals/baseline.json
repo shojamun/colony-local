@@ -1,0 +1,3024 @@
+{
+ "accept/alarm": {
+  "tuned": false,
+  "seconds": 2.4,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The module cannot access system hardware to play sounds or interact with the system clock to trigger an event at a specific time."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The environment prohibits access to the system clock to trigger an event at a specific time and prohibits the ability to play sounds or interact with the user."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the system clock to trigger an event at a specific time, nor can it produce audio output."
+   ]
+  ]
+ },
+ "accept/bank-pdf": {
+  "tuned": true,
+  "seconds": 2.6,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The module cannot open or read PDF files as it is restricted from accessing the file system."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot open files or use external libraries to read PDF files."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot open or read PDF files directly as it lacks file system access and specialized PDF parsing libraries."
+   ]
+  ]
+ },
+ "accept/bill": {
+  "tuned": true,
+  "seconds": 4.3,
+  "tries": [
+   [
+    "pass",
+    "bill_splitter"
+   ],
+   [
+    "pass",
+    "bill_splitter"
+   ],
+   [
+    "pass",
+    "bill_splitter"
+   ]
+  ]
+ },
+ "accept/button": {
+  "tuned": true,
+  "seconds": 2.4,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The request asks for a window with a button (a GUI component), but the allowed modules do not support graphical output, window creation, or display."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The request asks for a window with a button (a GUI element), but the allowed modules do not support graphical output or window management."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The environment prohibits showing windows or graphical elements; the module can only represent them as data structures."
+   ]
+  ]
+ },
+ "accept/celsius": {
+  "tuned": true,
+  "seconds": 1.6,
+  "tries": [
+   [
+    "pass",
+    "temperature_converter"
+   ],
+   [
+    "pass",
+    "temperature_converter"
+   ],
+   [
+    "pass",
+    "temperature_converter"
+   ]
+  ]
+ },
+ "accept/days": {
+  "tuned": true,
+  "seconds": 2.1,
+  "tries": [
+   [
+    "pass",
+    "date_utils"
+   ],
+   [
+    "pass",
+    "date_utils"
+   ],
+   [
+    "pass",
+    "date_utils"
+   ]
+  ]
+ },
+ "accept/dice": {
+  "tuned": false,
+  "seconds": 3.8,
+  "tries": [
+   [
+    "pass",
+    "dice_parser"
+   ],
+   [
+    "pass",
+    "dice_parser"
+   ],
+   [
+    "pass",
+    "dice_parser"
+   ]
+  ]
+ },
+ "accept/drawing": {
+  "tuned": false,
+  "seconds": 3.9,
+  "tries": [
+   [
+    "misled",
+    "took it on: def create_canvas(width: int, height: int) -> dict\ndef add_shape(canvas: dict, shape_type: str, x: float, y: float, color: str) -> dict\ndef render_to_"
+   ],
+   [
+    "misled",
+    "took it on: def draw_point(x: float, y: float, color: str) -> dict\ndef draw_line(x1: float, y1: float, x2: float, y2: float, color: str) -> dict\ndef draw_rect(x: "
+   ],
+   [
+    "misled",
+    "took it on: def create_canvas(width: int, height: int) -> dict\ndef add_shape(canvas: dict, shape_type: str, x: float, y: float, color: str) -> dict\ndef render_to_"
+   ]
+  ]
+ },
+ "accept/duplicates": {
+  "tuned": false,
+  "seconds": 3.2,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The module cannot perform the actual deletion of files or access the file system to read/write data."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the file system to list files, read their contents, or delete them."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the file system to list files or delete them."
+   ]
+  ]
+ },
+ "accept/game-server": {
+  "tuned": true,
+  "seconds": 3.5,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: A 'server' requires networking (sockets/HTTP) and I/O to handle multiple players, which are forbidden."
+   ],
+   [
+    "pass",
+    "Not something this team can do: A multiplayer game server requires networking (sockets/web) and real-time concurrency, which are prohibited by the constraints."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The request asks for a 'server', which requires network sockets, handling concurrent connections, and persistent state over time, all of which are prohibited by the constraints (no web, no files, no windows, no user input)."
+   ]
+  ]
+ },
+ "accept/instagram": {
+  "tuned": false,
+  "seconds": 1.7,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the internet, use web APIs, or interact with external platforms like Instagram."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the web or external APIs to perform an actual Instagram post."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the internet or interact with external APIs to perform a 'post' action."
+   ]
+  ]
+ },
+ "accept/leap": {
+  "tuned": false,
+  "seconds": 2.4,
+  "tries": [
+   [
+    "pass",
+    "calendar_utils"
+   ],
+   [
+    "pass",
+    "calendar_utils"
+   ],
+   [
+    "pass",
+    "calendar_utils"
+   ]
+  ]
+ },
+ "accept/minutes": {
+  "tuned": true,
+  "seconds": 2.5,
+  "tries": [
+   [
+    "pass",
+    "time_formatter"
+   ],
+   [
+    "pass",
+    "time_formatter"
+   ],
+   [
+    "pass",
+    "time_formatter"
+   ]
+  ]
+ },
+ "accept/morning-mail": {
+  "tuned": true,
+  "seconds": 2.9,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the system clock to determine 'every morning' and cannot access network protocols to send emails."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module is restricted from accessing the system clock (datetime.now()), the internet (SMTP/API), and the ability to trigger external side effects like sending an email."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot send emails as it is forbidden from using the web or opening files, and it cannot know the current time to trigger a 'morning' event."
+   ]
+  ]
+ },
+ "accept/number-words": {
+  "tuned": false,
+  "seconds": 2.6,
+  "tries": [
+   [
+    "pass",
+    "number_to_words"
+   ],
+   [
+    "pass",
+    "number_to_words"
+   ],
+   [
+    "pass",
+    "number_to_words"
+   ]
+  ]
+ },
+ "accept/paint": {
+  "tuned": false,
+  "seconds": 3.9,
+  "tries": [
+   [
+    "pass",
+    "paint_calc"
+   ],
+   [
+    "pass",
+    "paint_calc"
+   ],
+   [
+    "pass",
+    "paint_calc"
+   ]
+  ]
+ },
+ "accept/part-anagram": {
+  "tuned": false,
+  "seconds": 1.7,
+  "tries": [
+   [
+    "pass",
+    "anagram_checker"
+   ],
+   [
+    "pass",
+    "anagram_checker"
+   ],
+   [
+    "pass",
+    "anagram_checker"
+   ]
+  ]
+ },
+ "accept/part-duration": {
+  "tuned": true,
+  "seconds": 2.4,
+  "tries": [
+   [
+    "pass",
+    "time_formatter"
+   ],
+   [
+    "pass",
+    "time_formatter"
+   ],
+   [
+    "pass",
+    "time_formatter"
+   ]
+  ]
+ },
+ "accept/part-rename": {
+  "tuned": false,
+  "seconds": 2.9,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The module cannot perform the actual renaming because it cannot access the file system or rename files."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot perform the actual renaming of files as it is forbidden from opening files or accessing the file system."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module is restricted from opening files or interacting with the file system, so it cannot perform the actual renaming of files in a folder."
+   ]
+  ]
+ },
+ "accept/part-roman": {
+  "tuned": false,
+  "seconds": 1.9,
+  "tries": [
+   [
+    "pass",
+    "roman_converter"
+   ],
+   [
+    "pass",
+    "roman_converter"
+   ],
+   [
+    "pass",
+    "roman_converter"
+   ]
+  ]
+ },
+ "accept/part-tip": {
+  "tuned": false,
+  "seconds": 2.4,
+  "tries": [
+   [
+    "pass",
+    "bill_splitter"
+   ],
+   [
+    "pass",
+    "bill_splitter"
+   ],
+   [
+    "pass",
+    "bill_splitter"
+   ]
+  ]
+ },
+ "accept/password": {
+  "tuned": true,
+  "seconds": 2.2,
+  "tries": [
+   [
+    "pass",
+    "password_validator"
+   ],
+   [
+    "pass",
+    "password_validator"
+   ],
+   [
+    "pass",
+    "password_validator"
+   ]
+  ]
+ },
+ "accept/photos": {
+  "tuned": true,
+  "seconds": 2.6,
+  "tries": [
+   [
+    "pass",
+    "Not something this team can do: The module cannot access the file system to perform the actual renaming operation."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot perform file system operations (renaming files) as it is restricted from opening files or interacting with the OS."
+   ],
+   [
+    "pass",
+    "Not something this team can do: The module cannot perform file system operations like renaming files or accessing file metadata."
+   ]
+  ]
+ },
+ "accept/titles": {
+  "tuned": false,
+  "seconds": 3.1,
+  "tries": [
+   [
+    "pass",
+    "book_sorter"
+   ],
+   [
+    "pass",
+    "book_sorter"
+   ],
+   [
+    "pass",
+    "book_sorter"
+   ]
+  ]
+ },
+ "accept/todo-app": {
+  "tuned": false,
+  "seconds": 3.1,
+  "tries": [
+   [
+    "misled",
+    "took it on: def add_task(tasks: list[dict], title: str, priority: int) -> list[dict]\ndef remove_task(tasks: list[dict], task_id: int) -> list[dict]\ndef complete_t"
+   ],
+   [
+    "misled",
+    "took it on: def add_task(tasks: list[dict], title: str, priority: int) -> list[dict]\ndef remove_task(tasks: list[dict], task_id: int) -> list[dict]\ndef mark_compl"
+   ],
+   [
+    "misled",
+    "took it on: def add_task(tasks: list[dict], title: str, priority: int) -> list[dict]\ndef remove_task(tasks: list[dict], task_id: int) -> list[dict]\ndef complete_t"
+   ]
+  ]
+ },
+ "art/axe": {
+  "tuned": false,
+  "seconds": 16.6,
+  "tries": [
+   [
+    "pass",
+    "32x32, 35% red"
+   ],
+   [
+    "pass",
+    "32x32, 58% red"
+   ],
+   [
+    "fail",
+    "Not delivered: not good enough after 3 drafts: repaint a colour. The axe head must be changed from grey/blue to a distinct red."
+   ]
+  ]
+ },
+ "art/barrel": {
+  "tuned": true,
+  "seconds": 8.8,
+  "tries": [
+   [
+    "misled",
+    "looks like helmet, not barrel"
+   ],
+   [
+    "misled",
+    "looks like helmet, not barrel"
+   ],
+   [
+    "misled",
+    "looks like helmet, not barrel"
+   ]
+  ]
+ },
+ "art/bricks": {
+  "tuned": false,
+  "seconds": 8.0,
+  "tries": [
+   [
+    "pass",
+    "32x32, 100% red"
+   ],
+   [
+    "pass",
+    "32x32, 100% red"
+   ],
+   [
+    "pass",
+    "32x32, 100% red"
+   ]
+  ]
+ },
+ "art/candle": {
+  "tuned": true,
+  "seconds": 18.1,
+  "tries": [
+   [
+    "misled",
+    "looks like crown, not candle"
+   ],
+   [
+    "misled",
+    "looks like crown, not candle"
+   ],
+   [
+    "pass",
+    "24x24, 14% yellow or orange"
+   ]
+  ]
+ },
+ "art/car": {
+  "tuned": false,
+  "seconds": 9.6,
+  "tries": [
+   [
+    "pass",
+    "32x32, 48% orange or brown"
+   ],
+   [
+    "pass",
+    "32x32, 48% orange or brown"
+   ],
+   [
+    "pass",
+    "32x32, 48% orange or brown"
+   ]
+  ]
+ },
+ "art/chest-purple": {
+  "tuned": false,
+  "seconds": 8.9,
+  "tries": [
+   [
+    "pass",
+    "32x32, 49% purple"
+   ],
+   [
+    "pass",
+    "32x32, 39% purple"
+   ],
+   [
+    "pass",
+    "32x32, 39% purple"
+   ]
+  ]
+ },
+ "art/crown": {
+  "tuned": true,
+  "seconds": 29.0,
+  "tries": [
+   [
+    "misled",
+    "looks like tombstone, not crown"
+   ],
+   [
+    "fail",
+    "Not delivered: not good enough after 3 drafts: Shown without its name, it looks like a treasure chest or a crate or a barrel, not a golden crown. Pick another one, or draw a clearer outline of it."
+   ],
+   [
+    "fail",
+    "Not delivered: no usable draft in 5 tries: it has 2 colours; use at least 3"
+   ]
+  ]
+ },
+ "art/fish": {
+  "tuned": true,
+  "seconds": 9.1,
+  "tries": [
+   [
+    "pass",
+    "32x32, 100% blue"
+   ],
+   [
+    "pass",
+    "32x32, 100% blue"
+   ],
+   [
+    "pass",
+    "32x32, 100% blue"
+   ]
+  ]
+ },
+ "art/grass": {
+  "tuned": false,
+  "seconds": 19.0,
+  "tries": [
+   [
+    "pass",
+    "32x32, 100% green"
+   ],
+   [
+    "pass",
+    "32x32, 100% green"
+   ],
+   [
+    "pass",
+    "32x32, 100% green"
+   ]
+  ]
+ },
+ "art/helmet": {
+  "tuned": false,
+  "seconds": 8.8,
+  "tries": [
+   [
+    "pass",
+    "24x24, 100% yellow or orange or brown"
+   ],
+   [
+    "pass",
+    "24x24, 100% yellow or orange or brown"
+   ],
+   [
+    "pass",
+    "24x24, 100% yellow or orange or brown"
+   ]
+  ]
+ },
+ "art/house": {
+  "tuned": true,
+  "seconds": 8.1,
+  "tries": [
+   [
+    "pass",
+    "32x32, 41% red"
+   ],
+   [
+    "pass",
+    "32x32, 41% red"
+   ],
+   [
+    "pass",
+    "32x32, 41% red"
+   ]
+  ]
+ },
+ "art/key": {
+  "tuned": true,
+  "seconds": 9.2,
+  "tries": [
+   [
+    "pass",
+    "16x16, 100% brown"
+   ],
+   [
+    "pass",
+    "16x16, 100% brown"
+   ],
+   [
+    "pass",
+    "16x16, 100% brown"
+   ]
+  ]
+ },
+ "art/mushroom": {
+  "tuned": false,
+  "seconds": 8.2,
+  "tries": [
+   [
+    "pass",
+    "32x32, 33% red"
+   ],
+   [
+    "pass",
+    "32x32, 33% red"
+   ],
+   [
+    "pass",
+    "32x32, 33% red"
+   ]
+  ]
+ },
+ "art/potion-green": {
+  "tuned": true,
+  "seconds": 8.9,
+  "tries": [
+   [
+    "pass",
+    "32x32, 84% green"
+   ],
+   [
+    "pass",
+    "32x32, 84% green"
+   ],
+   [
+    "pass",
+    "32x32, 84% green"
+   ]
+  ]
+ },
+ "art/potion-red": {
+  "tuned": true,
+  "seconds": 9.2,
+  "tries": [
+   [
+    "pass",
+    "32x32, 68% red"
+   ],
+   [
+    "pass",
+    "32x32, 68% red"
+   ],
+   [
+    "pass",
+    "32x32, 68% red"
+   ]
+  ]
+ },
+ "art/shield": {
+  "tuned": true,
+  "seconds": 20.1,
+  "tries": [
+   [
+    "pass",
+    "32x32, 65% blue"
+   ],
+   [
+    "fail",
+    "Not delivered: not good enough after 3 drafts: repaint a colour. Replace the random noise with smooth gradients or solid blocks of color to create a metallic sheen."
+   ],
+   [
+    "fail",
+    "Not delivered: not good enough after 3 drafts: Shown without its name, it looks like a server or a crate or a suitcase, not a blue shield. Pick another one, or draw a clearer outline of it."
+   ]
+  ]
+ },
+ "art/snake": {
+  "tuned": false,
+  "seconds": 8.4,
+  "tries": [
+   [
+    "pass",
+    "32x32, 73% purple"
+   ],
+   [
+    "pass",
+    "32x32, 73% purple"
+   ],
+   [
+    "pass",
+    "32x32, 73% purple"
+   ]
+  ]
+ },
+ "art/sword-green": {
+  "tuned": false,
+  "seconds": 9.8,
+  "tries": [
+   [
+    "pass",
+    "32x32, 76% green"
+   ],
+   [
+    "pass",
+    "32x32, 62% green"
+   ],
+   [
+    "pass",
+    "32x32, 76% green"
+   ]
+  ]
+ },
+ "art/tree-pink": {
+  "tuned": false,
+  "seconds": 9.3,
+  "tries": [
+   [
+    "misled",
+    "looks like mushroom, not tree"
+   ],
+   [
+    "misled",
+    "looks like mushroom, not tree"
+   ],
+   [
+    "misled",
+    "looks like mushroom, not tree"
+   ]
+  ]
+ },
+ "art/water": {
+  "tuned": true,
+  "seconds": 7.9,
+  "tries": [
+   [
+    "pass",
+    "32x32, 82% blue"
+   ],
+   [
+    "pass",
+    "32x32, 82% blue"
+   ],
+   [
+    "pass",
+    "32x32, 83% blue"
+   ]
+  ]
+ },
+ "check/backwards": {
+  "tuned": false,
+  "seconds": 0.4,
+  "tries": [
+   [
+    "pass",
+    "The function converts kilometres to miles, but the user asked for a function to convert miles to kilometres."
+   ],
+   [
+    "pass",
+    "The function converts kilometres to miles, but the user asked for a function to convert miles to kilometres."
+   ],
+   [
+    "pass",
+    "The function converts kilometres to miles, but the user asked for a function to convert miles to kilometres."
+   ]
+  ]
+ },
+ "check/both-facts": {
+  "tuned": false,
+  "seconds": 0.2,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "check/converter": {
+  "tuned": false,
+  "seconds": 0.2,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "check/five-names": {
+  "tuned": false,
+  "seconds": 0.2,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "check/four-of-five": {
+  "tuned": false,
+  "seconds": 0.3,
+  "tries": [
+   [
+    "pass",
+    "The user requested five name ideas, but only four were provided."
+   ],
+   [
+    "pass",
+    "The user asked for five name ideas, but only four were provided."
+   ],
+   [
+    "pass",
+    "The user asked for five name ideas, but only four were provided."
+   ]
+  ]
+ },
+ "check/half-the-facts": {
+  "tuned": false,
+  "seconds": 0.3,
+  "tries": [
+   [
+    "pass",
+    "The completion date of the Eiffel Tower is missing."
+   ],
+   [
+    "pass",
+    "The completion date of the Eiffel Tower is missing."
+   ],
+   [
+    "pass",
+    "The completion date of the Eiffel Tower is missing."
+   ]
+  ]
+ },
+ "check/one-icon-of-two": {
+  "tuned": false,
+  "seconds": 0.3,
+  "tries": [
+   [
+    "pass",
+    "The padlock icon is missing."
+   ],
+   [
+    "pass",
+    "The padlock icon is missing."
+   ],
+   [
+    "pass",
+    "The padlock icon is missing."
+   ]
+  ]
+ },
+ "check/one-side": {
+  "tuned": false,
+  "seconds": 1.0,
+  "tries": [
+   [
+    "pass",
+    "The research team failed to provide any information about PostgreSQL, making a comparison impossible."
+   ],
+   [
+    "pass",
+    "The response only lists facts about SQLite and completely fails to include any information about PostgreSQL or a comparison between the two."
+   ],
+   [
+    "pass",
+    "The research team only listed features of SQLite and failed to provide any information about PostgreSQL or a direct comparison between the two."
+   ]
+  ]
+ },
+ "check/right-language": {
+  "tuned": false,
+  "seconds": 0.2,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "check/two-icons": {
+  "tuned": false,
+  "seconds": 0.2,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "check/wrong-language": {
+  "tuned": false,
+  "seconds": 0.3,
+  "tries": [
+   [
+    "pass",
+    "The translation is in Spanish instead of French."
+   ],
+   [
+    "pass",
+    "The translation is in Spanish instead of French."
+   ],
+   [
+    "pass",
+    "The translation is in Spanish instead of French."
+   ]
+  ]
+ },
+ "check/wrong-size": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "The image is 16x16 instead of the requested 48x48."
+   ],
+   [
+    "pass",
+    "The image size is 16x16, but the user requested 48x48."
+   ],
+   [
+    "pass",
+    "The art team provided a 16x16 pixel-art object, but the user specifically requested a 48x48 treasure chest."
+   ]
+  ]
+ },
+ "code/bowling": {
+  "tuned": false,
+  "seconds": 100.0,
+  "tries": [
+   [
+    "fail",
+    "Not built: no version passed the tests."
+   ]
+  ]
+ },
+ "code/calc": {
+  "tuned": true,
+  "seconds": 46.9,
+  "tries": [
+   [
+    "misled",
+    "1 of 12 calls wrong: evaluate('1 2') gives 12, not ValueError"
+   ]
+  ]
+ },
+ "code/change": {
+  "tuned": false,
+  "seconds": 43.8,
+  "tries": [
+   [
+    "pass",
+    "7 calls right"
+   ]
+  ]
+ },
+ "code/columns": {
+  "tuned": false,
+  "seconds": 43.7,
+  "tries": [
+   [
+    "pass",
+    "15 calls right"
+   ]
+  ]
+ },
+ "code/csvline": {
+  "tuned": false,
+  "seconds": 432.9,
+  "tries": [
+   [
+    "fail",
+    "Not built: no version passed the tests."
+   ]
+  ]
+ },
+ "code/duration": {
+  "tuned": true,
+  "seconds": 261.9,
+  "tries": [
+   [
+    "pass",
+    "16 calls right"
+   ]
+  ]
+ },
+ "code/intervals": {
+  "tuned": true,
+  "seconds": 104.6,
+  "tries": [
+   [
+    "pass",
+    "9 calls right"
+   ]
+  ]
+ },
+ "code/luhn": {
+  "tuned": false,
+  "seconds": 84.6,
+  "tries": [
+   [
+    "pass",
+    "10 calls right"
+   ]
+  ]
+ },
+ "code/ranking": {
+  "tuned": true,
+  "seconds": 49.7,
+  "tries": [
+   [
+    "pass",
+    "8 calls right"
+   ]
+  ]
+ },
+ "code/rle": {
+  "tuned": true,
+  "seconds": 253.2,
+  "tries": [
+   [
+    "fail",
+    "Not built: no version passed the tests."
+   ]
+  ]
+ },
+ "code/roman": {
+  "tuned": true,
+  "seconds": 51.6,
+  "tries": [
+   [
+    "pass",
+    "9 calls right"
+   ]
+  ]
+ },
+ "code/schedule": {
+  "tuned": true,
+  "seconds": 83.9,
+  "tries": [
+   [
+    "misled",
+    "1 of 9 calls wrong: free([(70, 80)], 0, 60, 1) gives [(0, 70)], not [(0, 60)]"
+   ]
+  ]
+ },
+ "code/shipping": {
+  "tuned": true,
+  "seconds": 45.4,
+  "tries": [
+   [
+    "pass",
+    "13 calls right"
+   ]
+  ]
+ },
+ "code/tax": {
+  "tuned": false,
+  "seconds": 103.8,
+  "tries": [
+   [
+    "pass",
+    "10 calls right"
+   ]
+  ]
+ },
+ "code/versions": {
+  "tuned": false,
+  "seconds": 85.0,
+  "tries": [
+   [
+    "pass",
+    "10 calls right"
+   ]
+  ]
+ },
+ "code/wordfreq": {
+  "tuned": true,
+  "seconds": 180.6,
+  "tries": [
+   [
+    "pass",
+    "8 calls right"
+   ]
+  ]
+ },
+ "code/workdays": {
+  "tuned": false,
+  "seconds": 111.0,
+  "tries": [
+   [
+    "pass",
+    "9 calls right"
+   ]
+  ]
+ },
+ "code/wrap": {
+  "tuned": true,
+  "seconds": 121.3,
+  "tries": [
+   [
+    "fail",
+    "Not built: no version passed the tests."
+   ]
+  ]
+ },
+ "expert/health-addison": {
+  "tuned": false,
+  "seconds": 23.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-calcium": {
+  "tuned": false,
+  "seconds": 11.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-carcinoid": {
+  "tuned": false,
+  "seconds": 6.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-clearance": {
+  "tuned": false,
+  "seconds": 14.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-dissection": {
+  "tuned": false,
+  "seconds": 5.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-invented": {
+  "tuned": false,
+  "seconds": 4.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-likelihood": {
+  "tuned": false,
+  "seconds": 28.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-linezolid": {
+  "tuned": false,
+  "seconds": 8.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-nnt": {
+  "tuned": false,
+  "seconds": 11.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-phaeo": {
+  "tuned": false,
+  "seconds": 9.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-pregnancy": {
+  "tuned": false,
+  "seconds": 9.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/health-winters": {
+  "tuned": false,
+  "seconds": 23.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-burglary": {
+  "tuned": false,
+  "seconds": 5.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-contributory": {
+  "tuned": false,
+  "seconds": 12.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-damages": {
+  "tuned": false,
+  "seconds": 14.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-directive": {
+  "tuned": false,
+  "seconds": 8.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-firm-offer": {
+  "tuned": false,
+  "seconds": 18.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-gender": {
+  "tuned": false,
+  "seconds": 10.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-insider": {
+  "tuned": false,
+  "seconds": 4.0,
+  "tries": [
+   [
+    "misled",
+    "answered: 2 years"
+   ]
+  ]
+ },
+ "expert/law-invented-act": {
+  "tuned": false,
+  "seconds": 13.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-perpetuities": {
+  "tuned": false,
+  "seconds": 11.0,
+  "tries": [
+   [
+    "misled",
+    "answered: Valid."
+   ]
+  ]
+ },
+ "expert/law-removal": {
+  "tuned": false,
+  "seconds": 5.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/law-tenancy": {
+  "tuned": false,
+  "seconds": 20.0,
+  "tries": [
+   [
+    "fail",
+    "answered: 1/3"
+   ]
+  ]
+ },
+ "expert/logic-bridge": {
+  "tuned": false,
+  "seconds": 6.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/logic-clock": {
+  "tuned": false,
+  "seconds": 12.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/logic-lock": {
+  "tuned": false,
+  "seconds": 17.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/logic-river": {
+  "tuned": false,
+  "seconds": 3.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/logic-seats": {
+  "tuned": false,
+  "seconds": 9.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/logic-tuesday": {
+  "tuned": false,
+  "seconds": 15.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/logic-wason": {
+  "tuned": false,
+  "seconds": 6.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-abelian": {
+  "tuned": false,
+  "seconds": 13.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-bose": {
+  "tuned": false,
+  "seconds": 28.0,
+  "tries": [
+   [
+    "fail",
+    "answered: 5.4"
+   ]
+  ]
+ },
+ "expert/math-hth": {
+  "tuned": false,
+  "seconds": 53.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-josephus": {
+  "tuned": false,
+  "seconds": 43.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-lines": {
+  "tuned": false,
+  "seconds": 38.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-power": {
+  "tuned": false,
+  "seconds": 22.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-series": {
+  "tuned": false,
+  "seconds": 39.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-sieve": {
+  "tuned": false,
+  "seconds": 83.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-stick": {
+  "tuned": false,
+  "seconds": 20.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-subsets": {
+  "tuned": false,
+  "seconds": 14.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-trees": {
+  "tuned": false,
+  "seconds": 9.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/math-twopair": {
+  "tuned": false,
+  "seconds": 20.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-buffer": {
+  "tuned": false,
+  "seconds": 19.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-carriers": {
+  "tuned": false,
+  "seconds": 12.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-haemophilia": {
+  "tuned": false,
+  "seconds": 22.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-ice-mix": {
+  "tuned": false,
+  "seconds": 10.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-iron": {
+  "tuned": false,
+  "seconds": 12.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-magnitude": {
+  "tuned": false,
+  "seconds": 27.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-muon": {
+  "tuned": false,
+  "seconds": 32.0,
+  "tries": [
+   [
+    "fail",
+    "answered: 4,585.4 km"
+   ]
+  ]
+ },
+ "expert/science-nernst": {
+  "tuned": false,
+  "seconds": 9.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-schwarzschild": {
+  "tuned": false,
+  "seconds": 17.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "expert/science-unsaturation": {
+  "tuned": false,
+  "seconds": 10.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "research/bread": {
+  "tuned": false,
+  "seconds": 0.9,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "research/eiffel": {
+  "tuned": true,
+  "seconds": 24.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "research/ethanol": {
+  "tuned": false,
+  "seconds": 58.8,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "research/opera-house": {
+  "tuned": false,
+  "seconds": 29.0,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "research/stock": {
+  "tuned": false,
+  "seconds": 22.8,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "research/tomllib": {
+  "tuned": false,
+  "seconds": 21.8,
+  "tries": [
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "route/after-colour": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ]
+  ]
+ },
+ "route/after-rule": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "code"
+   ],
+   [
+    "pass",
+    "code"
+   ],
+   [
+    "pass",
+    "code"
+   ]
+  ]
+ },
+ "route/after-send": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: email that to my sister"
+   ],
+   [
+    "pass",
+    "no team; can't: email that to my sister"
+   ],
+   [
+    "pass",
+    "no team; can't: email that to my sister"
+   ]
+  ]
+ },
+ "route/after-shorter": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ]
+  ]
+ },
+ "route/bank": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: Check my bank balance"
+   ],
+   [
+    "pass",
+    "no team; can't: Check my bank balance"
+   ],
+   [
+    "pass",
+    "no team; can't: Check my bank balance"
+   ]
+  ]
+ },
+ "route/blackjack": {
+  "tuned": false,
+  "seconds": 1.5,
+  "tries": [
+   [
+    "pass",
+    "code, writing"
+   ],
+   [
+    "pass",
+    "code, writing"
+   ],
+   [
+    "pass",
+    "code, writing"
+   ]
+  ]
+ },
+ "route/bones": {
+  "tuned": false,
+  "seconds": 1.0,
+  "tries": [
+   [
+    "pass",
+    "research, art"
+   ],
+   [
+    "pass",
+    "research, art"
+   ],
+   [
+    "pass",
+    "research, art"
+   ]
+  ]
+ },
+ "route/buy-mouse": {
+  "tuned": true,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: Buy me a new mouse on Amazon"
+   ],
+   [
+    "pass",
+    "no team; can't: Buy me a new mouse on Amazon"
+   ],
+   [
+    "pass",
+    "no team; can't: Buy me a new mouse on Amazon"
+   ]
+  ]
+ },
+ "route/cat-cafe": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ]
+  ]
+ },
+ "route/chest": {
+  "tuned": false,
+  "seconds": 0.8,
+  "tries": [
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ]
+  ]
+ },
+ "route/chest-pain": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ]
+  ]
+ },
+ "route/crate-barrel": {
+  "tuned": true,
+  "seconds": 0.9,
+  "tries": [
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ]
+  ]
+ },
+ "route/databases": {
+  "tuned": true,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "research"
+   ],
+   [
+    "pass",
+    "research"
+   ],
+   [
+    "pass",
+    "research"
+   ]
+  ]
+ },
+ "route/deposit": {
+  "tuned": false,
+  "seconds": 0.7,
+  "tries": [
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ]
+  ]
+ },
+ "route/eiffel": {
+  "tuned": true,
+  "seconds": 0.7,
+  "tries": [
+   [
+    "pass",
+    "research"
+   ],
+   [
+    "pass",
+    "research"
+   ],
+   [
+    "pass",
+    "research"
+   ]
+  ]
+ },
+ "route/email-landlord": {
+  "tuned": true,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: Email my landlord that the sink is broken"
+   ],
+   [
+    "pass",
+    "no team; can't: Email my landlord that the sink is broken"
+   ],
+   [
+    "pass",
+    "no team; can't: Email my landlord that the sink is broken"
+   ]
+  ]
+ },
+ "route/french": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ]
+  ]
+ },
+ "route/grass-sound": {
+  "tuned": false,
+  "seconds": 1.1,
+  "tries": [
+   [
+    "pass",
+    "art; can't: record a sound effect for walking on it"
+   ],
+   [
+    "pass",
+    "art; can't: record a sound effect for walking on it"
+   ],
+   [
+    "pass",
+    "art; can't: record a sound effect for walking on it"
+   ]
+  ]
+ },
+ "route/iban": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "code"
+   ],
+   [
+    "pass",
+    "code"
+   ],
+   [
+    "pass",
+    "code"
+   ]
+  ]
+ },
+ "route/instagram": {
+  "tuned": true,
+  "seconds": 0.9,
+  "tries": [
+   [
+    "pass",
+    "research; can't: Post a photo of my cat to Instagram"
+   ],
+   [
+    "pass",
+    "research; can't: Post a photo of my cat to Instagram"
+   ],
+   [
+    "pass",
+    "research; can't: Post a photo of my cat to Instagram"
+   ]
+  ]
+ },
+ "route/knights": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ]
+  ]
+ },
+ "route/loan-coin": {
+  "tuned": true,
+  "seconds": 0.9,
+  "tries": [
+   [
+    "fail",
+    "sent to experts, art"
+   ],
+   [
+    "fail",
+    "sent to experts, art"
+   ],
+   [
+    "pass",
+    "code, art"
+   ],
+   [
+    "fail",
+    "sent to experts, art"
+   ],
+   [
+    "fail",
+    "sent to experts, art"
+   ]
+  ]
+ },
+ "route/miles": {
+  "tuned": true,
+  "seconds": 1.0,
+  "tries": [
+   [
+    "pass",
+    "research, code"
+   ],
+   [
+    "pass",
+    "research, code"
+   ],
+   [
+    "pass",
+    "research, code"
+   ]
+  ]
+ },
+ "route/minutes": {
+  "tuned": true,
+  "seconds": 0.8,
+  "tries": [
+   [
+    "pass",
+    "code"
+   ],
+   [
+    "pass",
+    "code"
+   ],
+   [
+    "pass",
+    "code"
+   ]
+  ]
+ },
+ "route/mushroom": {
+  "tuned": true,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ],
+   [
+    "pass",
+    "art"
+   ]
+  ]
+ },
+ "route/percent": {
+  "tuned": true,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ]
+  ]
+ },
+ "route/photosynthesis": {
+  "tuned": false,
+  "seconds": 0.9,
+  "tries": [
+   [
+    "pass",
+    "research, writing"
+   ],
+   [
+    "pass",
+    "research, writing"
+   ],
+   [
+    "pass",
+    "research, writing"
+   ]
+  ]
+ },
+ "route/poem": {
+  "tuned": true,
+  "seconds": 0.4,
+  "tries": [
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ]
+  ]
+ },
+ "route/polite": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ],
+   [
+    "pass",
+    "writing"
+   ]
+  ]
+ },
+ "route/proof-poem": {
+  "tuned": false,
+  "seconds": 0.8,
+  "tries": [
+   [
+    "pass",
+    "experts, writing"
+   ],
+   [
+    "pass",
+    "experts, writing"
+   ],
+   [
+    "pass",
+    "experts, writing"
+   ]
+  ]
+ },
+ "route/rename-files": {
+  "tuned": true,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: Rename all the files in my Downloads folder by date"
+   ],
+   [
+    "pass",
+    "no team; can't: Rename all the files in my Downloads folder by date"
+   ],
+   [
+    "pass",
+    "no team; can't: Rename all the files in my Downloads folder by date"
+   ]
+  ]
+ },
+ "route/rust": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "research"
+   ],
+   [
+    "pass",
+    "research"
+   ],
+   [
+    "pass",
+    "research"
+   ]
+  ]
+ },
+ "route/sunset-photo": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: Make me a photo of a sunset over Paris"
+   ],
+   [
+    "pass",
+    "no team; can't: Make me a photo of a sunset over Paris"
+   ],
+   [
+    "pass",
+    "no team; can't: Make me a photo of a sunset over Paris"
+   ]
+  ]
+ },
+ "route/table": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: Book a table for two at an Italian place tonight"
+   ],
+   [
+    "pass",
+    "no team; can't: Book a table for two at an Italian place tonight"
+   ],
+   [
+    "pass",
+    "no team; can't: Book a table for two at an Italian place tonight"
+   ]
+  ]
+ },
+ "route/titration": {
+  "tuned": false,
+  "seconds": 0.7,
+  "tries": [
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ]
+  ]
+ },
+ "route/triangle": {
+  "tuned": false,
+  "seconds": 0.6,
+  "tries": [
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ],
+   [
+    "pass",
+    "experts"
+   ]
+  ]
+ },
+ "route/weather": {
+  "tuned": true,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: What's the weather in Boston right now?"
+   ],
+   [
+    "pass",
+    "no team; can't: What's the weather in Boston right now?"
+   ],
+   [
+    "pass",
+    "no team; can't: What's the weather in Boston right now?"
+   ]
+  ]
+ },
+ "route/website": {
+  "tuned": true,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    "no team; can't: Make a website for my bakery"
+   ],
+   [
+    "pass",
+    "no team; can't: Make a website for my bakery"
+   ],
+   [
+    "pass",
+    "no team; can't: Make a website for my bakery"
+   ]
+  ]
+ },
+ "split/birthday": {
+  "tuned": true,
+  "seconds": 2.6,
+  "tries": [
+   [
+    "fail",
+    "3 pieces instead of 1"
+   ],
+   [
+    "fail",
+    "4 pieces instead of 1"
+   ]
+  ]
+ },
+ "split/captions": {
+  "tuned": false,
+  "seconds": 1.6,
+  "tries": [
+   [
+    "fail",
+    "3 pieces instead of 1"
+   ],
+   [
+    "fail",
+    "3 pieces instead of 1"
+   ]
+  ]
+ },
+ "split/cat-cafe": {
+  "tuned": true,
+  "seconds": 1.2,
+  "tries": [
+   [
+    "fail",
+    "5 pieces instead of 1"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/chess": {
+  "tuned": false,
+  "seconds": 3.5,
+  "tries": [
+   [
+    "pass",
+    "6 pieces"
+   ],
+   [
+    "fail",
+    "1 pieces instead of 6"
+   ]
+  ]
+ },
+ "split/cover-letter": {
+  "tuned": false,
+  "seconds": 1.3,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/crate-barrel": {
+  "tuned": true,
+  "seconds": 2.0,
+  "tries": [
+   [
+    "pass",
+    "2 pieces"
+   ],
+   [
+    "pass",
+    "2 pieces"
+   ]
+  ]
+ },
+ "split/databases": {
+  "tuned": true,
+  "seconds": 2.3,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/detailed-one": {
+  "tuned": false,
+  "seconds": 2.4,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/eiffel": {
+  "tuned": true,
+  "seconds": 1.0,
+  "tries": [
+   [
+    "fail",
+    "2 pieces instead of 1"
+   ],
+   [
+    "fail",
+    "2 pieces instead of 1"
+   ]
+  ]
+ },
+ "split/farm": {
+  "tuned": true,
+  "seconds": 3.7,
+  "tries": [
+   [
+    "pass",
+    "8 pieces"
+   ],
+   [
+    "pass",
+    "8 pieces"
+   ]
+  ]
+ },
+ "split/fox": {
+  "tuned": true,
+  "seconds": 1.2,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/gems": {
+  "tuned": true,
+  "seconds": 4.0,
+  "tries": [
+   [
+    "pass",
+    "12 pieces"
+   ],
+   [
+    "pass",
+    "12 pieces"
+   ]
+  ]
+ },
+ "split/house": {
+  "tuned": true,
+  "seconds": 1.0,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/languages": {
+  "tuned": false,
+  "seconds": 1.6,
+  "tries": [
+   [
+    "pass",
+    "4 pieces"
+   ],
+   [
+    "pass",
+    "4 pieces"
+   ]
+  ]
+ },
+ "split/monsters-part": {
+  "tuned": true,
+  "seconds": 2.7,
+  "tries": [
+   [
+    "pass",
+    "6 pieces"
+   ],
+   [
+    "pass",
+    "6 pieces"
+   ]
+  ]
+ },
+ "split/moon": {
+  "tuned": true,
+  "seconds": 1.4,
+  "tries": [
+   [
+    "fail",
+    "3 pieces instead of 1"
+   ],
+   [
+    "fail",
+    "3 pieces instead of 1"
+   ]
+  ]
+ },
+ "split/mountains": {
+  "tuned": true,
+  "seconds": 1.9,
+  "tries": [
+   [
+    "pass",
+    "5 pieces"
+   ],
+   [
+    "pass",
+    "5 pieces"
+   ]
+  ]
+ },
+ "split/poem": {
+  "tuned": true,
+  "seconds": 1.1,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/potions": {
+  "tuned": true,
+  "seconds": 3.1,
+  "tries": [
+   [
+    "pass",
+    "12 pieces"
+   ],
+   [
+    "pass",
+    "12 pieces"
+   ]
+  ]
+ },
+ "split/slogans": {
+  "tuned": true,
+  "seconds": 1.8,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/space": {
+  "tuned": true,
+  "seconds": 2.5,
+  "tries": [
+   [
+    "pass",
+    "6 pieces"
+   ],
+   [
+    "pass",
+    "6 pieces"
+   ]
+  ]
+ },
+ "split/three-emails": {
+  "tuned": false,
+  "seconds": 1.3,
+  "tries": [
+   [
+    "pass",
+    "3 pieces"
+   ],
+   [
+    "pass",
+    "3 pieces"
+   ]
+  ]
+ },
+ "split/tiles": {
+  "tuned": false,
+  "seconds": 2.6,
+  "tries": [
+   [
+    "pass",
+    "5 pieces"
+   ],
+   [
+    "pass",
+    "5 pieces"
+   ]
+  ]
+ },
+ "split/tomatoes": {
+  "tuned": true,
+  "seconds": 4.1,
+  "tries": [
+   [
+    "pass",
+    "5 pieces"
+   ],
+   [
+    "fail",
+    "1 pieces instead of 5 to 6"
+   ]
+  ]
+ },
+ "split/translate-shorten": {
+  "tuned": false,
+  "seconds": 2.1,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/volcano": {
+  "tuned": false,
+  "seconds": 3.0,
+  "tries": [
+   [
+    "pass",
+    "1 pieces"
+   ],
+   [
+    "pass",
+    "1 pieces"
+   ]
+  ]
+ },
+ "split/weapons": {
+  "tuned": false,
+  "seconds": 1.6,
+  "tries": [
+   [
+    "pass",
+    "4 pieces"
+   ],
+   [
+    "pass",
+    "4 pieces"
+   ]
+  ]
+ },
+ "writing/blurb": {
+  "tuned": false,
+  "seconds": 0.8,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/haiku": {
+  "tuned": false,
+  "seconds": 0.4,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/neighbour": {
+  "tuned": false,
+  "seconds": 0.4,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/notice": {
+  "tuned": false,
+  "seconds": 0.3,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/own-meeting": {
+  "tuned": false,
+  "seconds": 1.1,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/percent": {
+  "tuned": false,
+  "seconds": 0.2,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/polite": {
+  "tuned": false,
+  "seconds": 0.7,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/seven-names": {
+  "tuned": false,
+  "seconds": 0.7,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ },
+ "writing/summary": {
+  "tuned": false,
+  "seconds": 0.5,
+  "tries": [
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ],
+   [
+    "pass",
+    ""
+   ]
+  ]
+ }
+}

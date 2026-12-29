@@ -1,0 +1,84 @@
+# Where a change to Colony must be made that someone asks for in the chat. `right`: every function
+# that a good plan may change; one with any other can't work.
+case = [
+  { name = "art-pieces", tuned = true, request = "can we get a feature on the floor where they periodically change out the art pieces", right = ["loadPictures", "drawOnThing", "pictureCard", "dressThings", "startPlay", "play"] },
+  { name = "frames", tuned = true, request = "Let the pictures in the frames change every few minutes", right = ["loadPictures", "drawOnThing", "pictureCard", "dressThings", "startPlay", "play"] },
+  { name = "cat-busiest", tuned = true, request = "make the cat follow the busiest agent", right = ["catLife", "play"] },
+  { name = "agents-sleep", tuned = true, request = "I'd like the idle agents to lie down and sleep at night", right = ["think", "interaction", "poseFrame", "drawAgent", "step"] },
+  { name = "report", tuned = true, request = "the daily report should be shorter", right = ["narrate", "markdown", "_brief", "build"] },
+  { name = "names", request = "Always show the agents' names, also when I'm zoomed out", right = ["drawName"] },
+  { name = "gong", request = "The dance after I ring the gong is over too soon, make it last twice as long", right = ["gong", "partying"] },
+  { name = "bloom", request = "Flowers should stay in bloom for three days after I water them", right = ["dressThings", "water"] },
+  { name = "feed", request = "In the feed, write \"5 minutes ago\" instead of the short form", right = ["ago", "line"] },
+  { name = "titles", request = "Chat titles should start with a capital letter", right = ["title_of"] },
+  { name = "zoom", request = "Zooming with the plus and minus keys goes too slowly", right = ["keys", "zoomAt"] },
+  { name = "lamp", tuned = true, request = "A little puff of smoke when I switch off a lamp would be nice", right = ["toggle"] },
+  { name = "walk", tuned = true, request = "I walk too slowly on the floor, let me run", right = ["play", "advance", "steer"] },
+  { name = "purr", request = "The cat should say meow when I pet it", right = ["pet"] },
+  { name = "bubbles", request = "The speech bubbles are hard to read, use bigger letters", right = ["drawBubble"] },
+  { name = "breaks", request = "The idle agents should go to the break room more often", right = ["think"] },
+  { name = "cat-naps", request = "The cat should nap much longer", right = ["catLife"] },
+  { name = "toasts", request = "The little messages that pop up on the floor go away before I have read them", right = ["step"] },
+  { name = "party-lights", request = "Only pink and blue lights at the party", right = ["extraLights"] },
+  { name = "party-place", request = "When I ring the gong they should dance in the garden instead", right = ["partying"] },
+  { name = "night", request = "Nights on the floor should be darker", right = ["daylight", "drawLighting"] },
+  # after a plan that was wrong: they mustn't get it again
+  { name = "meant-frames", tuned = true, earlier = '''
+The conversation so far. All of it is finished, and nobody is working on it any more.
+It is only here so that you know what they mean:
+
+They asked: can we get a feature on the floor where they periodically change out the art pieces
+They got: Planned.
+
+## colony: done
+**Periodically rotate art pieces on the floor** is on the Plans page.
+
+In dashboard/static/world.js: buildBackground and floor/art.py: default_art: 1. In `default_art`, add a new field to the `Art` object (e.g., `art_rotation_index`) or a list of art configurations. 2. In `buildBackground`, add a time-based check (e.g., `Date.now() % (864e5 * 24)`) to increment a rotation index and select a different set of `decor.placements` or `tiles` from that list.
+
+Nothing is built yet. Colony's builder tries it by itself as soon as nothing else is going on. If the tests pass, a pull request waits for you, and nothing changes before you merge it.
+
+The end of the conversation so far. Their new message, the only thing to do now:
+''', request = "I meant the pictures in the frames", right = ["loadPictures", "drawOnThing", "pictureCard", "dressThings", "startPlay", "play"] },
+  { name = "asked-again", tuned = true, earlier = '''
+The conversation so far. All of it is finished, and nobody is working on it any more.
+It is only here so that you know what they mean:
+
+They asked: can we get a feature on the floor where they periodically change out the art pieces
+They got: Planned.
+
+## colony: done
+**Periodically rotate art pieces on the floor** is on the Plans page.
+
+In dashboard/static/world.js: buildBackground and floor/art.py: default_art: 1. In `default_art`, add a new field to the `Art` object (e.g., `art_rotation_index`) or a list of art configurations. 2. In `buildBackground`, add a time-based check (e.g., `Date.now() % (864e5 * 24)`) to increment a rotation index and select a different set of `decor.placements` or `tiles` from that list.
+
+Nothing is built yet. Colony's builder tries it by itself as soon as nothing else is going on. If the tests pass, a pull request waits for you, and nothing changes before you merge it.
+
+They asked: I meant the pictures in the frames
+They got: Partly. Nobody here can do this: nothing.
+
+## colony: done
+**Rotate pictures in frames periodically** is on the Plans page.
+
+In floor/art.py: default_decor and dashboard/static/world.js: buildBackground: 1. In `floor/art.py`, modify `default_decor` to include a `frame_art` list of sprite identifiers or paths within the `Decor` object. 2. In `dashboard/static/world.js`, update the `buildBackground` function to calculate a rotation index based on the current timestamp (e.g., `Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % art.decor.frame_art.length`) and use this index to select which picture to render within the designated frame areas.
+
+Nothing is built yet. Colony's builder tries it by itself as soon as nothing else is going on. If the tests pass, a pull request waits for you, and nothing changes before you merge it.
+
+The end of the conversation so far. Their new message, the only thing to do now:
+''', request = "can we get a feature on the floor where they periodically change out the art pieces, I mean the pictures in the frames", right = ["loadPictures", "drawOnThing", "pictureCard", "dressThings", "startPlay", "play"] },
+  { name = "meant-petting", earlier = '''
+The conversation so far. All of it is finished, and nobody is working on it any more.
+It is only here so that you know what they mean:
+
+They asked: The cat should say meow
+They got: Planned.
+
+## colony: done
+**Let the cat meow** is on the Plans page.
+
+In dashboard/static/play.js: drawCat and dashboard/scene.py: scene: 1. In `scene`, add a `cat_sound` field. 2. In `drawCat`, read that field and draw the word above the cat.
+
+Nothing is built yet. Colony's builder tries it by itself as soon as nothing else is going on. If the tests pass, a pull request waits for you, and nothing changes before you merge it.
+
+The end of the conversation so far. Their new message, the only thing to do now:
+''', request = "I meant when I pet it", right = ["pet"] },
+]

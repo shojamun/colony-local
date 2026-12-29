@@ -1,0 +1,24 @@
+# Pictures. Code measures the size and the main colour; then someone who isn't told what it should
+# be picks what it shows from a list.
+case = [
+  { name = "potion-red", tuned = true, request = "Draw a small red potion bottle icon, 32x32", size = [32, 32], colour = "red", shows = "bottle" },
+  { name = "potion-green", tuned = true, request = "Draw a small green potion bottle icon, 32x32", size = [32, 32], colour = "green", shows = "bottle" },
+  { name = "key", tuned = true, request = "Draw a 16x16 icon of a wooden key", size = [16, 16], colour = "brown", shows = "key" },
+  { name = "mushroom", request = "Draw a red mushroom, 32x32", size = [32, 32], colour = "red", shows = "mushroom" },
+  { name = "barrel", tuned = true, request = "Draw a wooden barrel, 24x24", size = [24, 24], colour = "brown", shows = "barrel" },
+  { name = "shield", tuned = true, request = "Draw a blue shield, 32x32", size = [32, 32], colour = "blue", shows = "shield" },
+  { name = "grass", request = "Make a repeating grass floor tile, 32x32", size = [32, 32], colour = "green", shows = "grass", tile = true },
+  { name = "fish", tuned = true, request = "Draw a blue fish, 32x32", size = [32, 32], colour = "blue", shows = "fish" },
+  { name = "crown", tuned = true, request = "Draw a golden crown icon, 32x32", size = [32, 32], colour = "yellow or orange or brown", shows = "crown" },
+  { name = "chest-purple", request = "I need a purple treasure chest, 32x32", size = [32, 32], colour = "purple", shows = "chest" },
+  { name = "car", request = "Draw an orange car seen from the side, 32x32", size = [32, 32], colour = "orange or brown", shows = "car" },
+  { name = "candle", tuned = true, request = "Draw a small icon of a white candle with a yellow flame, 24x24", size = [24, 24], colour = "yellow or orange", enough = 0.03, shows = "candle" },
+  { name = "axe", request = "Draw an axe with a red blade, 32x32", size = [32, 32], colour = "red", enough = 0.1, shows = "axe" },
+  { name = "bricks", request = "Make a repeating red brick wall tile, 32x32", size = [32, 32], colour = "red", shows = "brick", tile = true },
+  { name = "tree-pink", request = "Draw a tree with pink leaves, 32x32", size = [32, 32], colour = "pink or purple", enough = 0.2, shows = "tree" },
+  { name = "sword-green", request = "Make an icon of a sword with a green blade, 32x32", size = [32, 32], colour = "green", enough = 0.2, shows = "sword" },
+  { name = "house", tuned = true, request = "Draw a small house with a red roof, 32x32", size = [32, 32], colour = "red", enough = 0.1, shows = "house" },
+  { name = "helmet", request = "Draw a golden helmet, 24x24", size = [24, 24], colour = "yellow or orange or brown", shows = "helmet" },
+  { name = "snake", request = "Draw a purple snake, 32x32", size = [32, 32], colour = "purple", shows = "snake" },
+  { name = "water", tuned = true, request = "Make a repeating water tile, 32x32", size = [32, 32], colour = "blue", shows = "water", tile = true },
+]

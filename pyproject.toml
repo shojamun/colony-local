@@ -1,0 +1,55 @@
+[project]
+name = "colony"
+version = "0.1.0"
+description = "Always-on hierarchical multi-agent system running mostly on local models"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.8",
+    "httpx>=0.27",
+    "crawlee[playwright]>=1.11",
+    "trafilatura>=2.4",
+]
+
+[project.scripts]
+colony = "colony.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[tool.uv]
+# Prefer the signed python.org interpreter: Windows Smart App Control blocks unsigned builds.
+python-preference = "system"
+# mypy's compiled wheels are unsigned and blocked the same way; the pure-Python build works.
+no-binary-package = ["mypy"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/colony"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: needs a running Ollama with real models (set COLONY_LIVE=1)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "scripts"]
